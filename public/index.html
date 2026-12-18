@@ -181,7 +181,7 @@ footer span{margin-right:auto}
 .downloads{margin:45px auto;max-width:680px}
 .downloads h3{font-size:38px}
 .downloads p{margin:14px 0 28px}
-.downloads a{display:flex;align-items:baseline;margin:0;padding:15px 0;border-top:1px solid var(--rule);gap:20px;justify-content:space-between;text-decoration:none}
+.downloads button,.downloads a{display:flex;width:100%;align-items:baseline;margin:0;padding:15px 0;border-top:1px solid var(--rule);gap:20px;justify-content:space-between;text-decoration:none}
 dialog button{min-height:36px}
 dialog img{max-height:73dvh}
 dialog img.big{width:max(1120px,100%);max-height:none}
@@ -458,6 +458,84 @@ body:has(.grove) footer{max-width:1240px;margin:0 auto}
 #focus .life:empty{display:none}
 #kort{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 @media(max-width:365px){.storysearch #storyFind{font-size:16px}}
+#pedigree{max-width:1180px;margin:auto;--branch:#87a093}
+.tableTitle,.tableTools,.lineInfo,#lineResults button{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--green)}
+.tableTitle{padding:18px 0 8px}
+.tableTitle h1{margin:0;color:var(--ink);font-size:clamp(32px,4vw,52px)}
+#pedigree button{min-height:44px}
+#locator{position:sticky;top:0;background:white;z-index:4;padding-top:env(safe-area-inset-top)}
+.tableTools{border-block:1px solid var(--rule)}
+#lineSearch{font:17px var(--ser);flex:1;min-width:0;min-height:50px}
+#lineJump{field-sizing:content;border:0;border-radius:0;color:var(--green);background:white;font:16px -apple-system,BlinkMacSystemFont,sans-serif;width:68px;min-height:44px;text-transform:lowercase}
+#lineResults{position:absolute;left:0;right:0;max-height:42dvh;overflow-y:auto;overscroll-behavior:contain;background:white;border-bottom:1px solid var(--ink)}
+#lineResults button{font:17px var(--ser);width:100%;padding:11px 0;border-bottom:1px solid var(--rule)}
+#lineResults small,.lineInfo small,.lineLabels small{font:13px -apple-system,BlinkMacSystemFont,sans-serif;flex:none}
+#paper{overflow-x:auto;overscroll-behavior-x:contain;--cols:4;--span:calc(100% / var(--cols));--gap:clamp(15px,2.6vw,44px);--half:calc(var(--gap) / 2)}
+#paper .columns{position:relative;display:grid;grid-template-columns:100%;width:100%}
+#paper.large .columns{width:max(119%,calc(var(--cols) * 204px))}
+.lineLabels{display:grid;grid-template-columns:repeat(var(--cols),1fr);padding-top:16px}
+.lineLabels small{text-align:center}
+.limb{position:relative;padding:22px 0}
+.limb+.limb{border-top:1px solid var(--rule)}
+.lineInfo{padding:0 5px 3px}
+.lineInfo button{font-size:14px}
+.fork{position:relative;display:flex;align-items:center;min-width:0}
+.fork>.person{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px var(--half);min-height:84px;width:var(--span)}
+.fork>.ancestors{flex:1;min-width:0}
+.ancestors .fork>.person{width:33.333333%}
+.ancestors .ancestors .fork>.person{width:50%}
+.ancestors .ancestors .ancestors .fork>.person{width:100%}
+.fork:has(>.ancestors)>.person:after,.ancestors>.fork:before,.ancestors>.fork:not(:only-child):after{content:"";position:absolute;pointer-events:none;border-color:var(--branch)}
+.fork:has(>.ancestors)>.person:after,.ancestors>.fork:before{top:50%;width:calc(var(--half) - 2px);border-top:1px solid var(--branch)}
+.fork:has(>.ancestors)>.person:after{right:0}
+.ancestors>.fork:before{left:0}
+.ancestors>.fork:not(:only-child):after{left:0;height:50%;border-left:1px solid var(--branch)}
+.ancestors>.fork:first-child:after{bottom:0}
+.ancestors>.fork:last-child:after{top:0}
+.personName,.continueLine{width:100%;text-align:center}
+.personName{font:clamp(17px,1.68vw,24px)/1.15 var(--ser);letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.limb>.fork>.person>.personName{color:var(--green);font-size:clamp(21px,2.26vw,32px)}
+.personName small{display:block;font:13px/1.25 -apple-system,BlinkMacSystemFont,sans-serif;margin-top:6px}
+.personName .shortName{display:none}
+.personName .face{width:clamp(58px,7vw,92px)}
+.continueLine{font-size:14px;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.personName.doubtful,.limb>.fork>.person>.personName.doubtful,.personName.selected{color:var(--hot)}
+.personName.selected span:not(.face){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#paper.large .personName{font-size:23px}
+#paper.large .personName small{font-size:14px}
+#toStart{color:var(--green)}
+@media(max-width:759px){
+ #paper{--cols:3}
+ .ancestors .fork>.person{width:50%}
+ .ancestors .ancestors .fork>.person{width:100%}
+ .tableTools{gap:8px}
+ .lineLabels small{font-size:12px}
+ .tableTitle{padding:9px 0}
+ .lineInfo{padding:0 0 3px}
+ .limb{padding:15px 0}
+ #paper:not(.large) .personName{font-size:clamp(15px,4.08vw,20px)}
+ #paper:not(.large) .limb>.fork>.person>.personName{font-size:clamp(17px,4.75vw,23px)}
+ #paper:not(.large) .personName small{font-size:clamp(11px,3vw,13px)}
+ #paper:not(.large) .fork>.person{min-height:78px}
+}
+@media(max-width:524px){
+ #paper:not(.large) .personName .longName{display:none}
+ #paper:not(.large) .personName .shortName{display:block}
+}
+@media(max-width:354px){
+ #paper{--gap:12px}
+ #paper:not(.large) .personName{font-size:14px}
+ .lineLabels small{font-size:11px}
+ #lineSearch{font-size:16px}
+}
+
+#pedigree .personName{hyphens:manual;-webkit-hyphens:manual}
+#pedigree .continueLine{margin-top:-2px}
+#pedigree #lineBack:not([hidden]){margin-right:4px}
+@media(min-width:760px) and (pointer:fine){
+ #pedigree .continueLine{min-height:28px}
+ #pedigree .person{min-height:65px}
+}
 </style>
 <header><button class="brand" data-tabto="tre">raknes</button><nav aria-label="hovudmeny"><button data-tab="tre">treet</button><button data-tab="soger">soger</button><button data-tab="bilete">arkiv</button></nav></header>
 <main><h1>raknes</h1><noscript>slå på javascript for å sjå slektstreet.</noscript></main>
@@ -486,7 +564,7 @@ const archive=Object.keys(F).filter(k=>!ispage(k)&&!k.startsWith('album')).rever
 const hero=(k,cls='')=>'<button class="visual '+cls+'" data-img="'+k+'"><img src="'+F[k][2]+'" alt="'+F[k][0]+'"></button>'
 const taleLink=j=>'<button class="storylink" data-story="'+j+'">'+S[j].title+'</button>'
 const strip=k=>'<div class="jump">'+k.map(i=>link(i)).join('')+'</div>'
-const downloads=()=>'<div class="downloads">'+[['raknes-nye-spor.pdf','nye spor · 15 kjeldestykke','pdf'],['raknes-viking-og-stork.pdf','viking og stork · 17 kjeldestykke','pdf'],['raknes-forteljingar-v4.pdf','68 forteljingar','pdf'],['raknes-anetavle-v4.pdf','anetavla på 38 sider','pdf'],['raknes-v4.ged','slektstreet med 698 personar','gedcom'],['raknes-forteljingar.pdf','første utgåve · tjue forteljingar','pdf'],['jastadfela.pdf','ola med hatten og jåstadfela','pdf'],['jastadfela.png','utklipp om jåstadfela','png'],['raknes-anetavle-v3.pdf','tidlegare anetavle · 33 sider','pdf'],['raknes-v3.ged','tidlegare slektstre · 607 personar','gedcom'],['ovre-raknes.pdf','familieheftet til palmar','pdf']].map(([f,l,t])=>'<a href="filer/'+f+'" download>'+l+'<small>'+t+'</small></a>').join('')+'</div>'
+const downloads=()=>'<div class="downloads"><button data-tabto="anetavla">anetavla<small>opne her</small></button>'+[['raknes-nye-spor.pdf','nye spor · 15 kjeldestykke','pdf'],['raknes-viking-og-stork.pdf','viking og stork · 17 kjeldestykke','pdf'],['raknes-forteljingar-v4.pdf','68 forteljingar','pdf'],['raknes-v4.ged','slektstreet med 698 personar','gedcom'],['raknes-forteljingar.pdf','første utgåve · tjue forteljingar','pdf'],['jastadfela.pdf','ola med hatten og jåstadfela','pdf'],['jastadfela.png','utklipp om jåstadfela','png'],['raknes-v3.ged','tidlegare slektstre · 607 personar','gedcom'],['ovre-raknes.pdf','familieheftet til palmar','pdf']].map(([f,l,t])=>'<a href="filer/'+f+'" download>'+l+'<small>'+t+'</small></a>').join('')+'</div>'
 const strands=[
  [1934624,'kjetil','kjøpebrev frå 1371 og 1375','i to brev kjøper kjetil jord på hovland. viking kjøpte jord her i 1430. jo rune ugulen reknar dei som far og son. sjølve kjøpebreva seier ingenting om farskapen.',22],
  [1934628,'gunnar','vitneprov frå 1579','ei kiste med rotne eple øydela odelsbrevet. seks lagrettemenn og ein prest vitna om innhaldet. i deira rekkje kjem gunnar stork først, så sigurd smed og jorunn.',20],
@@ -532,7 +610,7 @@ function renderStrand(n,v=0,expanded=false){
  document.querySelectorAll('[data-branch]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.branch)===n))
 }
 function oldest(){
- main.innerHTML='<div class="headline"><h1>dei eldste greinene</h1><a href="filer/raknes-anetavle-v4.pdf" download>anetavla</a></div><div class="deep"><div class="parchment">'+hero('gurid1430')+'<div class="meta"><button data-story="21">opedal, 28. januar 1430</button><small>universitetsbiblioteket i bergen</small></div><p>to segl heng under brevet. i teksten møter me '+link(967315,'gurid torsteinsdotter')+' og '+link(967312,'viking kjetilsson')+'. ho sel, han kjøper. dei kan ha høyrt til kvar si grein i det same treet.</p></div><div><div class="routes">'+strands.map((s,i)=>'<button data-branch="'+i+'">'+s[1]+'</button>').join('')+'</div><div id="strand"></div></div></div><div class="deeper"><div><h2>før dei eldste ledda</h2>'+studyLinks+'<p>kva kan me følgje lenger attende? namna i kongesogene og den moglege lina frå torsnes står utanfor anetalet. vel ei forteljing for å sjå kvar kjeldene sluttar.</p><div class="jump"><button data-tabto="spor">torsnes kring år 1200</button><button data-story="65">kjerstin på shetland?</button></div></div><div class="time">'+timeline.map(([time,name,type,j])=>'<button data-story="'+j+'"><small>'+time+'</small><span>'+name+'</span><small>'+type+'</small></button>').join('')+'</div></div>'
+ main.innerHTML='<div class="headline"><h1>dei eldste greinene</h1><button data-tabto="anetavla">anetavla</button></div><div class="deep"><div class="parchment">'+hero('gurid1430')+'<div class="meta"><button data-story="21">opedal, 28. januar 1430</button><small>universitetsbiblioteket i bergen</small></div><p>to segl heng under brevet. i teksten møter me '+link(967315,'gurid torsteinsdotter')+' og '+link(967312,'viking kjetilsson')+'. ho sel, han kjøper. dei kan ha høyrt til kvar si grein i det same treet.</p></div><div><div class="routes">'+strands.map((s,i)=>'<button data-branch="'+i+'">'+s[1]+'</button>').join('')+'</div><div id="strand"></div></div></div><div class="deeper"><div><h2>før dei eldste ledda</h2>'+studyLinks+'<p>kva kan me følgje lenger attende? namna i kongesogene og den moglege lina frå torsnes står utanfor anetalet. vel ei forteljing for å sjå kvar kjeldene sluttar.</p><div class="jump"><button data-tabto="spor">torsnes kring år 1200</button><button data-story="65">kjerstin på shetland?</button></div></div><div class="time">'+timeline.map(([time,name,type,j])=>'<button data-story="'+j+'"><small>'+time+'</small><span>'+name+'</span><small>'+type+'</small></button>').join('')+'</div></div>'
  renderStrand(0)
 }
 function storyIndex(){
@@ -583,21 +661,182 @@ function relations(v,others){
 }
 const shelves={bilete:'bilete',utklipp:'utklipp',hefte:'heftet',filer:'last ned'}
 function setNav(){
- const group=tab in shelves||tab==='om'?'bilete':tab==='tre'||tab==='namn'?'tre':'soger'
+ const group=tab in shelves||tab==='om'?'bilete':tab==='tre'||tab==='namn'||tab==='anetavla'?'tre':'soger'
  document.querySelectorAll('[data-tab]').forEach(b=>{
   b.classList.toggle('on',b.dataset.tab===group)
   if(b.dataset.tab===group)b.setAttribute('aria-current','page')
   else b.removeAttribute('aria-current')
  })
 }
+function tableLink(i){
+ if(!i)return 'anetavla'
+ if(P[i].a.length)return 'anetavla/'+i
+ return familyPaths(i).some(a=>a.every((k,j)=>!j||P[a[j-1]].a.includes(k)))?'anetavla/0/'+i:'anetavla'
+}
+function tablePosition(){
+ const page=document.getElementById('pedigree')
+ if(!page||+page.dataset.width!==innerWidth||peek.open)return
+ const active=page.querySelector('.selected')
+ const box=active?.getBoundingClientRect()
+ const centre=document.elementFromPoint(innerWidth*.4,innerHeight*.45)
+ const nearest=centre?.closest('.person')?.querySelector('[data-i]')||centre?.closest('.limb')?.querySelector('[data-i]')
+ page.dataset.anchor=scrollY<95?'0':(box&&box.bottom>55&&box.top<innerHeight?active:nearest)?.dataset.i||page.dataset.anchor||'0'
+}
+window.addEventListener('scroll',tablePosition,{passive:true})
+function resizeTable(){
+ const page=document.getElementById('pedigree')
+ if(!page)return
+ const anchor=+page.dataset.anchor||0
+ history.replaceState({tableBack:history.state?.tableBack,wide:page.querySelector('#paper').classList.contains('large')},'')
+ pedigree(+page.dataset.root,anchor)
+}
+function pedigree(root,focus){
+ tab='anetavla'
+ setNav()
+ const roots=root?[root]:[6,7]
+ const depth=innerWidth>=760?3:2
+ const blocks=new Map(),people=new Map()
+ function parentCount(k){
+  const ids=new Set(P[k].a)
+  for(const i of ids)for(const n of P[i].a)ids.add(n)
+  return ids.size
+ }
+ const prefix='anetavla/'+root+'/'
+ function build(i,level,origin){
+  if(blocks.has(i))return
+  const next=[]
+  function branchNode(k,col){
+   const v=P[k],end=col===depth&&v.a.length>0
+   if(!people.has(k))people.set(k,i)
+   if(end)next.push(k)
+   const parts=v.n.split(' ')
+   const short=k===1934628?'gunnar stork':parts.length>2?parts[0]+' '+parts.at(-1):v.n
+   const wrap=s=>s.replace(/(\S{4,})(dotter|stølen|tangen|dalsvik|ssen|sson)\b/gi,'$1&shy;$2').replace(/(Krist|Inge)(off|brig)/gi,'$1&shy;$2')
+   const caption=years(k)
+   const uncertainLine=reservation(k)||uncertain(k)||[120914,241828,483656,483657,967314,1934628].includes(k)
+   const name='<button data-i="'+k+'" class="personName'+(uncertainLine?' doubtful':'')+'" aria-label="'+v.n+' '+caption+(uncertainLine?' · usikker line':'')+'" aria-haspopup="dialog">'+(!col&&level===0?face(k):'')+'<span class="longName">'+wrap(v.n)+'</span><span class="shortName">'+wrap(short)+'</span>'+(caption?'<small>'+caption+'</small>':'')+'</button>'
+   const count=end?parentCount(k):0
+   const more=end?'<button class="continueLine" data-scrollto="'+k+'" aria-label="følg anane til '+v.n+'">'+count+(count===1?' ane':' anar')+'</button>':''
+   const parents=end||!v.a.length?'':'<div class="ancestors">'+v.a.map(a=>branchNode(a,col+1)).join('')+'</div>'
+   return '<div class="fork"><div class="person">'+name+more+'</div>'+parents+'</div>'
+  }
+  const branch=branchNode(i,0)
+  const from=origin?'<button data-scrollto="'+origin+'">frå '+P[origin].n+'</button>':''
+  const label=origin?level+'. ledd':'utgangspunkt'
+  blocks.set(i,'<section class="limb" id="line'+i+'" aria-label="anane til '+P[i].n+'">'+(origin?'<div class="lineInfo">'+from+'<small>'+label+'</small></div>':'')+branch+'</section>')
+  return next.map(k=>[k,level+depth,i])
+ }
+ const queue=roots.map(i=>[i,0,0])
+ for(let j=0;j<queue.length;j++){
+  const added=build(...queue[j])
+  if(added)queue.push(...added)
+ }
+ const jumps=unique([...roots,...roots.flatMap(i=>P[i].a),1934628,1934624,1839532,1839528]).filter(i=>people.has(i))
+ const options=jumps.map(k=>'<option value="'+k+'">'+P[k].n.toLowerCase()+'</option>').join('')
+ main.innerHTML='<div id="pedigree" data-width="'+innerWidth+'" data-root="'+root+'"><div class="tableTitle"><h1>anetavla</h1><button data-tabto="'+(root?'anetavla':'tre')+'">'+(root?'begge greinene':'til treet')+'</button></div><div id="locator"><div class="tableTools"><button id="lineBack" hidden>attende</button><input type="search" id="lineSearch" aria-label="finn namn i anetavla" placeholder="søk i '+people.size+' namn" autocomplete="off"><select id="lineJump" aria-label="gå til ei grein"><option value="">gå til</option><option value="top">toppen</option><option value="home">treet</option>'+options+'</select><button id="tableZoom" aria-pressed="false">større</button></div><div id="lineResults" hidden></div></div><div id="paper"><div class="columns"><div class="lineLabels">'+['utgangspunkt','foreldre','besteforeldre','oldeforeldre'].slice(0,depth+1).map(t=>'<small>'+t+'</small>').join('')+'</div>'+[...blocks.values()].join('')+'</div></div><button id="toStart">til toppen</button></div>'
+ const page=main.querySelector('#pedigree'),paper=page.querySelector('#paper'),bar=page.querySelector('#locator'),input=bar.querySelector('input'),results=bar.querySelector('#lineResults'),jump=bar.querySelector('select'),zoom=bar.querySelector('#tableZoom')
+ const names=[...people.keys()],back=bar.querySelector('#lineBack')
+ function buttons(){
+  back.hidden=!history.state?.tableBack
+  input.placeholder=back.hidden?'søk i '+people.size+' namn':'søk'
+ }
+ buttons()
+ back.onclick=()=>history.back()
+ function locate(k){
+  if(!people.has(k))return
+  const section=page.querySelector('#line'+(blocks.has(k)?k:people.get(k)))
+  const target=section.querySelector('[data-i="'+k+'"]')
+  page.querySelector('.selected')?.classList.remove('selected')
+  target.classList.add('selected')
+  const box=target.getBoundingClientRect(),bounds=paper.getBoundingClientRect()
+  const top=bar.offsetHeight+14
+  const within=box.top-top-Math.max(0,(innerHeight-top-box.height)*.38)
+  window.scrollBy(0,section.offsetHeight+top<innerHeight?section.getBoundingClientRect().top-top:within)
+  paper.scrollLeft+=box.left-bounds.left-(bounds.width-box.width)/2
+  target.focus({preventScroll:true})
+  page.dataset.anchor=k
+ }
+ function dismiss(){
+  results.hidden=true
+  input.value=''
+  input.blur()
+ }
+ function move(k){
+  dismiss()
+  if(location.hash!=='#'+prefix+k){
+   history.replaceState({...history.state,fromY:scrollY,fromX:paper.scrollLeft,fromWidth:innerWidth,fromPerson:+page.dataset.anchor||0,wide:paper.classList.contains('large')},'')
+   history.pushState({tableBack:true},'','#'+prefix+k)
+   buttons()
+  }
+  locate(k)
+ }
+ function suggestions(){
+  const terms=norm(input.value.trim()).split(/\s+/)
+  const found=names.filter(k=>{
+   const words=norm(P[k].n+' '+years(k)+' '+(aliasMap[k]||[]).join(' '))
+   return terms.every(t=>words.includes(t))
+  })
+  results.innerHTML=found.map(k=>'<button data-scrollto="'+k+'">'+P[k].n+'<small>'+years(k)+'</small></button>').join('')||'<p>ingen treff</p>'
+  results.hidden=!input.value.trim()
+  results.scrollTop=0
+ }
+ input.oninput=suggestions
+ input.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();dismiss()}
+  if(e.key==='Enter'&&!results.hidden){e.preventDefault();results.querySelector('button')?.click()}
+ }
+ function toStart(){
+  dismiss()
+  window.scrollTo(0,0)
+  paper.scrollLeft=0
+ }
+ jump.onchange=()=>{
+  if(jump.value==='top')toStart()
+  else if(jump.value==='home')navigate('tre')
+  else if(jump.value)move(+jump.value)
+  jump.value=''
+ }
+ page.onclick=e=>{
+  const b=e.target.closest('[data-scrollto]')
+  if(b)move(+b.dataset.scrollto)
+  else if(!bar.contains(e.target))dismiss()
+ }
+ zoom.onclick=()=>{
+  const marks=paper.querySelectorAll('.limb')
+  const mark=[...marks].find(el=>el.getBoundingClientRect().bottom>innerHeight*.46)
+  const y=mark?.getBoundingClientRect().top
+  const large=paper.classList.toggle('large')
+  zoom.setAttribute('aria-pressed',large)
+  zoom.textContent=large?'tilpass':'større'
+  paper.scrollLeft=0
+  if(mark)window.scrollBy(0,mark.getBoundingClientRect().top-y)
+  const selected=paper.querySelector('.selected')
+  if(large&&selected){
+   const b=selected.getBoundingClientRect()
+   if(b.top<innerHeight&&b.bottom>bar.offsetHeight)paper.scrollLeft=b.left-paper.getBoundingClientRect().left-(paper.clientWidth-b.width)/2
+  }
+ }
+ page.querySelector('#toStart').onclick=toStart
+ window.scrollTo(0,0)
+ const state=history.state
+ if(state?.wide)zoom.click()
+ if(state?.fromY!=null||focus)document.fonts.ready.then(()=>{
+  if(!page.isConnected)return
+  if(state?.fromWidth&&state.fromWidth!==innerWidth){if(state.fromPerson)locate(state.fromPerson);return}
+  if(focus)locate(focus)
+  if(state?.fromY!=null){window.scrollTo(0,state.fromY);paper.scrollLeft=state.fromX}
+ })
+}
+
 function navigate(dest,push=true){
  if(peek.open)peek.close()
  if(dlg.open)dlg.close()
  if(push&&location.hash!=='#'+dest)history.pushState({},'','#'+dest)
- const [k,v]=dest.split('/')
+ const [k,v,f]=dest.split('/')
  if(Object.hasOwn(chapters,k))readStudy(k,v)
  else if(k==='person'&&P[v])go(+v)
  else if(k==='soge'&&S[+v])story(+v)
+ else if(k==='anetavla'||k==='anetavle')pedigree(P[+v]?+v:0,+f)
  else if(k==='tre')go(0)
  else if(['namn','bilete','utklipp','hefte','soger','om','spor','eldst','filer'].includes(k))show(k)
  else go(0)
@@ -673,7 +912,7 @@ let expanded=false
 function tree(){
  const home=!id
  q='';filter=0;expanded=false
- main.innerHTML='<div class="grove"><div class="findbar"><input id="find" type="search" autocomplete="off" placeholder="søk i '+all.length+' namn" aria-label="søk etter namn, gard, yrke eller år"><button id="listAll">alle namn</button>'+(home?'':'<button data-tabto="tre">framsida</button>')+'</div><div id="found" hidden><div class="filter"></div><small id="summary" aria-live="polite"></small><div class="matches"></div></div><div id="branchview"><div id="canopy" tabindex="0" aria-label="slektstre"><div id="stage"></div></div><div class="treeactions"><button id="widen">fleire ledd</button>'+(home?'<button data-img="martapal">brurebiletet · 1968</button>':'<button id="showFamily">familie</button>')+'<button data-tabto="eldst">eldste ledd</button></div>'+(home?'':personSection(id))+'</div></div>'
+ main.innerHTML='<div class="grove"><div class="findbar"><input id="find" type="search" autocomplete="off" placeholder="søk i '+all.length+' namn" aria-label="søk etter namn, gard, yrke eller år"><button id="listAll">alle namn</button>'+'<button data-tabto="'+tableLink(id)+'">anetavla</button>'+'</div><div id="found" hidden><div class="filter"></div><small id="summary" aria-live="polite"></small><div class="matches"></div></div><div id="branchview"><div id="canopy" tabindex="0" aria-label="slektstre"><div id="stage"></div></div><div class="treeactions"><button id="widen">fleire ledd</button>'+(home?'<button data-img="martapal">brurebiletet · 1968</button>':'<button id="showFamily">familie</button>')+'<button data-tabto="eldst">eldste ledd</button></div>'+(home?'':personSection(id))+'</div></div>'
  const find=document.querySelector('#find'),list=document.querySelector('#listAll')
  const searching=on=>{
   document.querySelector('#found').hidden=!on
@@ -812,7 +1051,7 @@ document.addEventListener('click',e=>{
  if('f' in x){filter=+x.f;results()}
 })
 let width=innerWidth
-onresize=()=>{if(width!==innerWidth){width=innerWidth;draw()}}
+onresize=()=>{if(width!==innerWidth){width=innerWidth;draw();resizeTable()}}
 const peek=document.querySelector('#kort')
 const albumKeys=Object.keys(album)
 const isPhoto=k=>Object.hasOwn(album,k)
@@ -896,7 +1135,7 @@ function cardMarkup(i){
  const refs=v.s.length?v.s.length+(v.s.length===1?' kjelde':' kjelder'):''
  const page=v.s.find(ispage)
  const extra=j>=0?'<button data-story="'+j+'">'+S[j].title+'</button>':page?'<button data-img="'+page+'">heftet s. '+page.slice(2)+'</button>':''
- return '<div class="cardTop"><small>'+kin(i)+'</small><button data-dismiss>lukk</button></div><div class="cardMain">'+picture+'<h2 id="cardName">'+cardLabel(i)+'</h2><div class="life">'+time+'</div>'+caution+'</div>'+(info&&info!==kin(i)?'<p>'+nameText(info,textFamily(i).filter(t=>t!==i))+'</p>':'')+'<div class="cardLinks"><button class="full" data-full="'+i+'">vis i treet</button>'+extra+detailLink(i)+(refs?'<button data-sources="'+i+'">'+refs+'</button>':'')+'</div>'
+ return '<div class="cardTop"><small>'+kin(i)+'</small><button data-dismiss>lukk</button></div><div class="cardMain">'+picture+'<h2 id="cardName">'+cardLabel(i)+'</h2><div class="life">'+time+'</div>'+caution+'</div>'+(info&&info!==kin(i)?'<p>'+nameText(info,textFamily(i).filter(t=>t!==i))+'</p>':'')+'<div class="cardLinks"><button class="full" data-full="'+i+'">vis i treet</button>'+(tab!=='anetavla'&&tableLink(i)!=='anetavla'?'<button data-tabto="'+tableLink(i)+'">anetavla</button>':'')+extra+detailLink(i)+(refs?'<button data-sources="'+i+'">'+refs+'</button>':'')+'</div>'
 }
 let anchorRect=null
 function alignCard(){
