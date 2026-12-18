@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="nn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>$title</title>
+<style>$style</style>
+<header><button class="brand" data-i="1">$brand</button><nav><button data-tab="tre">slektstre</button><button data-tab="namn">namn</button><button data-tab="soger">forteljingar</button><button data-tab="utklipp">utklipp</button><button data-tab="hefte">heftet</button></nav></header>
+<main>$main</main>
+<footer><span>$credit</span><button data-tab="spor">eldre spor</button><button data-tab="om">om treet</button><button data-tab="filer">last ned</button></footer>
+<dialog id="viewer"></dialog>
+<script id="data" type="application/json">$data</script>
+<script>
+$script
+navigate(location.hash.slice(1)||'person/1',false)
+</script>
+</html>

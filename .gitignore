@@ -1,0 +1,9 @@
+/*
+!/.gitignore
+!/README.md
+!/bygg.py
+!/src/
+/src/*
+!/src/app.js
+!/src/style.css
+!/src/index.html
