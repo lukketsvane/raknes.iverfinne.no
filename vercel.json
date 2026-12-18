@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "cat bok/raknes-forteljingar-v4.pdf.1 bok/raknes-forteljingar-v4.pdf.2 > public/filer/raknes-forteljingar-v4.pdf",
+  "outputDirectory": "public",
+  "installCommand": ""
+}

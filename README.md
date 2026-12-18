@@ -2,7 +2,22 @@
 
 slektstre med namneregister, forteljingar og kjelder.
 
-## lokal bruk
+## nettutgåva
+
+[opne slektsarkivet](https://raknes.iverfinne.no)
+
+nettutgåva ligg i `public/`. start lokalt frå rota av lageret.
+
+```sh
+cat bok/raknes-forteljingar-v4.pdf.1 bok/raknes-forteljingar-v4.pdf.2 > public/filer/raknes-forteljingar-v4.pdf
+python3 -m http.server --directory public 8000
+```
+
+vercel set saman dei to delane av forteljingsboka ved bygging. bileta og dei andre filene i nettutgåva ligg direkte i `public/`.
+
+## den tidlegare utgåva for lokal bruk
+
+`bygg.py` og `src/` er bevarte for bruk med den tidlegare innhaldspakka.
 
 pakk ut den private innhaldspakka i rotmappa. du skal ha `privat/data.json`, `privat/innhald.js` og `privat/ressursar/` ved sida av `src/`. bruk berre ei pakke du stolar på. ho inneheld kode som køyrer i nettlesaren.
 
@@ -16,4 +31,4 @@ opne `dist/index.html` i nettlesaren. køyr byggjesteget på nytt etter endringa
 
 ## personvern
 
-både `privat/` og `dist/` inneheld personopplysningar. hald dei utanfor git og opne nettenester. berre filene med kjeldekode og dokumentasjon er med i det offentlege lageret.
+både `privat/` og `dist/` inneheld personopplysningar. hald dei utanfor git og opne nettenester. den offentlege nettutgåva inneheld familiedata og bilete som er publiserte med godkjenning.
