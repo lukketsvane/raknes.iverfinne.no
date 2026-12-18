@@ -6,6 +6,8 @@ slektstre med namneregister, forteljingar og kjelder.
 
 [opne slektsarkivet](https://raknes.iverfinne.no)
 
+vercel publiserer automatisk på `raknes.iverfinne.no` når endringar blir sende til `main`.
+
 nettutgåva ligg i `public/`. start lokalt frå rota av lageret.
 
 ```sh
