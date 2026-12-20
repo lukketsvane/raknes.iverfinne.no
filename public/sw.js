@@ -45,6 +45,6 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url)
   if (url.origin !== self.location.origin || url.search) return
   const path = url.pathname === '/index.html' ? '/' : url.pathname
-  const image = /^\/bilete\/[^/]+\.(jpe?g|png|webp)$/i.test(path)
+  const image = /^\/(?:bilete|kart)\/[^/]+\.(jpe?g|png|webp)$/i.test(path)
   if (core.includes(path) || image) event.respondWith(load(event, path, image))
 })
