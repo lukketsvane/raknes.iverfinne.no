@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 130" width="832" height="260" role="img" aria-labelledby="tit">
+<title id="tit">Kven sel kva til Viking Kjetilsson i 1430?</title>
+<rect width="100%" height="100%" fill="white"/>
+<g transform="translate(8 8)" font-family="Crimson Pro, Georgia, serif" fill="black">
+<rect x="0.00" y="2.00" width="38.50" height="19.00" fill="rgb(31,31,31)"/>
+<rect x="40.00" y="2.00" width="38.50" height="19.00" fill="rgb(31,31,31)"/>
+<rect x="80.00" y="2.00" width="38.50" height="19.00" fill="rgb(31,31,31)"/>
+<rect x="120.00" y="2.00" width="38.50" height="19.00" fill="rgb(31,31,31)"/>
+<rect x="160.00" y="2.00" width="38.50" height="19.00" fill="rgb(138,138,138)"/>
+<rect x="200.00" y="2.00" width="38.50" height="19.00" fill="rgb(214,214,214)"/>
+<rect x="240.00" y="2.00" width="38.50" height="19.00" fill="rgb(214,214,214)"/>
+<rect x="280.00" y="2.00" width="38.50" height="19.00" fill="rgb(214,214,214)"/>
+<rect x="320.00" y="2.00" width="38.50" height="19.00" fill="rgb(214,214,214)"/>
+<rect x="360.00" y="2.00" width="38.50" height="19.00" fill="rgb(214,214,214)"/>
+<path d="M0.00 25.00 L0.00 31.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M0.00 31.00 L158.50 31.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M158.50 31.00 L158.50 25.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<text x="79.00" y="49.00" font-size="15.4" text-anchor="middle" font-weight="700" font-style="normal" textLength="43.25" lengthAdjust="spacingAndGlyphs">4 av 10</text>
+<path d="M160.00 25.00 L160.00 31.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M160.00 31.00 L198.50 31.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M198.50 31.00 L198.50 25.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<text x="179.00" y="49.00" font-size="15.4" text-anchor="middle" font-weight="700" font-style="normal" textLength="40.64" lengthAdjust="spacingAndGlyphs">1 av 10</text>
+<path d="M200.00 25.00 L200.00 31.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M200.00 31.00 L398.50 31.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M398.50 31.00 L398.50 25.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<text x="299.00" y="49.00" font-size="15.4" text-anchor="middle" font-weight="700" font-style="normal" textLength="42.55" lengthAdjust="spacingAndGlyphs">5 av 10</text>
+<text x="79.00" y="70.00" font-size="16" text-anchor="middle" font-weight="400" font-style="normal" textLength="85.22" lengthAdjust="spacingAndGlyphs">arne og øyolv</text>
+<text x="179.00" y="70.00" font-size="16" text-anchor="middle" font-weight="400" font-style="normal" textLength="40.80" lengthAdjust="spacingAndGlyphs">sigurd</text>
+<text x="299.00" y="70.00" font-size="16" text-anchor="middle" font-weight="400" font-style="normal" textLength="42.94" lengthAdjust="spacingAndGlyphs">gudrid</text>
+<path d="M0.00 85.00 L0.00 91.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M0.00 91.00 L198.50 91.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M198.50 91.00 L198.50 85.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<text x="99.00" y="110.00" font-size="15.7" text-anchor="middle" font-weight="400" font-style="italic" textLength="52.33" lengthAdjust="spacingAndGlyphs">tre menn</text>
+<path d="M200.00 85.00 L200.00 91.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M200.00 91.00 L398.50 91.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M398.50 91.00 L398.50 85.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<text x="299.00" y="110.00" font-size="15.7" text-anchor="middle" font-weight="400" font-style="italic" textLength="52.63" lengthAdjust="spacingAndGlyphs">ei kvinne</text>
+</g>
+</svg>

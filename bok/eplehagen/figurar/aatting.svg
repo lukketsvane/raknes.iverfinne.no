@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 98" width="832" height="196" role="img" aria-labelledby="tit">
+<title id="tit">Ein åttandedel av ein eigarrett</title>
+<rect width="100%" height="100%" fill="white"/>
+<g transform="translate(8 8)" font-family="Crimson Pro, Georgia, serif" fill="black">
+<rect x="0.00" y="2.00" width="47.50" height="19.00" fill="rgb(33,33,33)"/>
+<rect x="50.00" y="2.00" width="47.50" height="19.00" fill="rgb(214,214,214)"/>
+<rect x="100.00" y="2.00" width="47.50" height="19.00" fill="rgb(214,214,214)"/>
+<rect x="150.00" y="2.00" width="47.50" height="19.00" fill="rgb(214,214,214)"/>
+<rect x="200.00" y="2.00" width="47.50" height="19.00" fill="rgb(214,214,214)"/>
+<rect x="250.00" y="2.00" width="47.50" height="19.00" fill="rgb(214,214,214)"/>
+<rect x="300.00" y="2.00" width="47.50" height="19.00" fill="rgb(214,214,214)"/>
+<rect x="350.00" y="2.00" width="47.50" height="19.00" fill="rgb(214,214,214)"/>
+<path d="M23.75 26.00 L23.75 37.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M23.75 37.00 L95.00 37.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M95.00 37.00 L95.00 49.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<text x="95.00" y="68.00" font-size="16" text-anchor="middle" font-weight="700" font-style="normal" textLength="126.14" lengthAdjust="spacingAndGlyphs">birger og halle i lag</text>
+</g>
+</svg>

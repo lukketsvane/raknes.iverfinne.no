@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 416 120" width="832" height="240" role="img" aria-labelledby="tit">
+<title id="tit">Fem kilometer frå Bakkelva til Akselvoll, delt i stykke på 500 meter</title>
+<rect width="100%" height="100%" fill="white"/>
+<g transform="translate(8 8)" font-family="Crimson Pro, Georgia, serif" fill="black">
+<text x="0.00" y="15.00" font-size="15.8" text-anchor="start" font-weight="400" font-style="normal" textLength="56.21" lengthAdjust="spacingAndGlyphs">bakkelva</text>
+<text x="399.69" y="15.00" font-size="15.8" text-anchor="end" font-weight="400" font-style="normal" textLength="55.58" lengthAdjust="spacingAndGlyphs">akselvoll</text>
+<rect x="0.00" y="26.00" width="38.60" height="13.00" fill="rgb(214,214,214)"/>
+<rect x="40.00" y="26.00" width="38.60" height="13.00" fill="rgb(176,176,176)"/>
+<rect x="80.00" y="26.00" width="38.60" height="13.00" fill="rgb(214,214,214)"/>
+<rect x="120.00" y="26.00" width="38.60" height="13.00" fill="rgb(26,26,26)"/>
+<rect x="160.00" y="26.00" width="38.60" height="13.00" fill="rgb(214,214,214)"/>
+<rect x="200.00" y="26.00" width="38.60" height="13.00" fill="rgb(176,176,176)"/>
+<rect x="240.00" y="26.00" width="38.60" height="13.00" fill="rgb(214,214,214)"/>
+<rect x="280.00" y="26.00" width="38.60" height="13.00" fill="rgb(176,176,176)"/>
+<rect x="320.00" y="26.00" width="38.60" height="13.00" fill="rgb(214,214,214)"/>
+<rect x="360.00" y="26.00" width="38.60" height="13.00" fill="rgb(176,176,176)"/>
+<path d="M120.00 44.00 L120.00 54.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M158.60 44.00 L158.60 54.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M120.00 54.00 L158.60 54.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<path d="M139.30 54.00 L139.30 63.00" stroke="rgb(66,66,66)" stroke-width="0.55" fill="none"/>
+<text x="139.30" y="78.00" font-size="16" text-anchor="middle" font-weight="700" font-style="normal" textLength="69.27" lengthAdjust="spacingAndGlyphs">500 meter</text>
+<text x="139.30" y="98.00" font-size="15" text-anchor="middle" font-weight="400" font-style="normal" textLength="114.52" lengthAdjust="spacingAndGlyphs">fire eller fem elevar</text>
+</g>
+</svg>
