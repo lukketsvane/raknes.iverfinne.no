@@ -2591,11 +2591,41 @@ const stadkart=(()=>{
  return {atlas,story,bio,handle,list,areas,areaOfStory,areaOfPerson,tun:()=>module('garden','loe','maal')}
 })()
 
+// éi av desse står under treet, ei ny for kvar dag. er ho opna, hoppar lista sju fram, så neste ikkje er den som kjem i morgon
+const smallFinds=[
+ ['person/1557/1','1720','eit blad er rive ut av rekneskapsboka'],
+ ['soge/117','1707','var siri dotter til ola med hatten?'],
+ ['person/1662/0','1741','fred over holmane'],
+ ['person/1898/1','1712','grensa gjekk gjennom forstovedøra'],
+ ['soge/235','1864','krossen ovanfor staburet'],
+ ['person/1890/3','1722','eit lån skal heim att utan lyte'],
+ ['soge/14','1648','lensmannen tok feil ku'],
+ ['soge/99','1867','då bjørnen snudde'],
+ ['person/3160/3','1689','ingen visste kven som åtte jorda'],
+ ['soge/280','1752','kva heitte kyrne på tangen?'],
+ ['person/438/0','1780','ei framtann på storegga'],
+ ['soge/308','1704','snøsokkane til casper'],
+ ['person/1556/2','1720','ei ku som heitte julkolle'],
+ ['soge/107','1910','guten utan førenamn i teljinga'],
+ ['person/3605/1','1760','eit sylvkjede med eit sylvhjarte'],
+ ['soge/303','1710','ei kiste utan lås'],
+ ['soge/283','1692','futen som sa esel'],
+ ['soge/253','1915','fem og femti stykke flint'],
+ ['soge/20','1579','odelsbrevet i eplekista'],
+ ['person/199/4','1806','torskegarn nummer 4, 9 og 37'],
+ ['soge/254','1753','jenta som åtte garden'],
+ ['soge/244','1720','ein hest med ni namn'],
+ ['person/1802/1','1700-talet','salmeboka i smia'],
+ ['soge/240','1862','ei slette som heitte paradiset'],
+ ['person/7190/0','1664','fem hundre brød frå ein skotsk skipper']
+]
+let findsOpened=0
 function tree(){
- const home=!id
+ const home=!id,[to,when,title]=smallFinds[(Math.floor(Date.now()/864e5)+7*findsOpened)%smallFinds.length]
  expanded=false
- main.innerHTML='<div class="grove"><div class="findbar"><button class="wordmark" data-tabto="tre">raknes</button><button class="searchField" data-tabto="sok">'+searchIcon+'<span>søk<i> i arkivet</i></span></button><button class="kartGaa" data-tabto="kart">kart</button>'+'<button data-tabto="'+tableLink(id)+'">anetavla</button>'+'</div><div id="branchview"><div id="canopy" tabindex="0" aria-label="slektstre"><div id="stage"></div></div><div class="treeactions"><button id="widen">fleire ledd</button>'+(home?'<button data-img="martapal">brurebiletet · 1968</button>':'')+'<button data-tabto="eldst">eldste ledd</button></div>'+(home?'<a class="sourcePick" href="#palmar" data-tabto="palmar"><small>palmar si slekt</small><span>'+palmarStories.flatMap(t=>t[1]).length+' soger og '+palmarAncestors().flat().length+' anar</span><span aria-hidden="true">→</span></a><a class="sourcePick" href="#kart/garden" data-tabto="kart/garden"><small>kart og bilete</small><span>heime på øvre raknes</span><span aria-hidden="true">→</span></a><a class="sourcePick" href="#soge/117" data-tabto="soge/117"><small>frå kjeldene</small><span>var siri dotter til ola med hatten?</span><span aria-hidden="true">→</span></a>':personSection(id))+'</div></div>'
+ main.innerHTML='<div class="grove"><div class="findbar"><button class="wordmark" data-tabto="tre">raknes</button><button class="searchField" data-tabto="sok">'+searchIcon+'<span>søk<i> i arkivet</i></span></button><button class="kartGaa" data-tabto="kart">kart</button>'+'<button data-tabto="'+tableLink(id)+'">anetavla</button>'+'</div><div id="branchview"><div id="canopy" tabindex="0" aria-label="slektstre"><div id="stage"></div></div><div class="treeactions"><button id="widen">fleire ledd</button>'+(home?'<button data-img="martapal">brurebiletet · 1968</button>':'')+'<button data-tabto="eldst">eldste ledd</button></div>'+(home?'<a class="sourcePick" href="#palmar" data-tabto="palmar"><small>palmar si slekt</small><span>'+palmarStories.flatMap(t=>t[1]).length+' soger og '+palmarAncestors().flat().length+' anar</span><span aria-hidden="true">→</span></a><a class="sourcePick" href="#kart/garden" data-tabto="kart/garden"><small>kart og bilete</small><span>heime på øvre raknes</span><span aria-hidden="true">→</span></a><a class="sourcePick" href="#'+to+'" data-tabto="'+to+'"><small>frå kjeldene · '+when+'</small><span>'+title+'</span><span aria-hidden="true">→</span></a>':personSection(id))+'</div></div>'
  document.querySelector('#widen').onclick=()=>{expanded=!expanded;draw()}
+ if(home)main.querySelector('[data-tabto="'+to+'"]').onclick=()=>{findsOpened++}
  draw()
 }
 function draw(){
