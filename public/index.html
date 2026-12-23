@@ -438,7 +438,6 @@ body:has(.grove) footer{max-width:1240px;margin:0 auto}
  .compact .leaf small{font-size:clamp(10px,2.9vw,12px)}
  .leaf small{font-size:12px}
  .treeactions,.findbar,.shelf{font-size:14px;gap:10px}
- .findbar #find{font-size:17px}
  .shelf{justify-content:space-between;gap:6px}
  .shelf button{font-size:15px}
  #focus{grid-template-columns:minmax(0,1fr);padding-top:16px}
@@ -447,7 +446,6 @@ body:has(.grove) footer{max-width:1240px;margin:0 auto}
 }
 @media(max-width:365px){
  .treeactions,.findbar button{font-size:13px;gap:7px}
- .findbar #find{font-size:16px}
  .shelf button{font-size:14px}
  .parents.compact .leaf{font-size:14px}
  header nav{gap:4vw}
@@ -556,7 +554,7 @@ button:disabled{color:var(--mut);opacity:.45}
 #found .matches small{display:block}
 #found .matches .foundIn{color:var(--ink);opacity:.82}
 #found .matches .farmHit{color:var(--green)}
-#found .matches .farmHit::before{content:"";display:inline-block;width:9px;height:9px;margin:0 7px 1px 1px;background:var(--tang);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+#found .matches .farmHit::before{content:"";display:inline-block;width:9px;height:9px;margin:0 7px 1px 1px;background:var(--green);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
 .stories{max-width:910px;margin:auto}
 .stories .storysearch,.readerNav{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule);padding-top:var(--top)}
 .stories .alsoIn{font:500 14px/1.5 var(--ui);color:var(--mut);margin:26px 0 6px;letter-spacing:0}
@@ -627,10 +625,8 @@ body:has(.story,.study,.deep,.guide),body:has(#album){overflow-wrap:anywhere}
  header nav button.on{font-weight:600;text-decoration:none;color:var(--green);box-shadow:none}
  .grove .findbar{position:sticky;top:0;z-index:3;gap:16px;background:var(--paper);padding-top:var(--top)}
  .findbar .wordmark{display:block}
- .findbar #find{font:16px var(--ui);min-height:49px;text-align:left}
  .findbar #find::placeholder{font-size:15px}
  .findbar button{font-size:15px}
- .grove:has(#found:not([hidden])) .wordmark{display:none}
  .treeactions{font-size:14px;padding-block:1px}
  #branchview:not(:has(#focus)) #stage{padding:clamp(24px,5.3svh,52px) 0;row-gap:clamp(40px,7.6svh,76px)}
  #branchview:has(#focus) #stage{padding:24px 0;row-gap:38px}
@@ -819,7 +815,6 @@ header nav [data-tool]{flex:none}
  .moment .when{font-size:calc(18px*var(--heading-scale))}
  .moment .when:has(.stamp small){font-size:16px}
  .treeactions button{font-size:14px}
- .grove:has(#found:not([hidden])) .findbar{position:relative}
  .leaf .leafname,.person .personName :is(.shortName,.longName){font-size:calc(1em * var(--heading-scale))}
  .leaf small,.person .personName small{font-size:calc(.76rem*var(--heading-scale))}
  .compact .leaf small,.person .personName small{font-size:calc(.69rem*var(--heading-scale))}
@@ -1264,9 +1259,39 @@ a[href*="kartverket.no"],a[href*="sejordskiftesak.domstol.no"],a[href*="licenses
 @media(max-width:389px){.stadTools,.stadViews{gap:7px}.stadKart[data-kart=garden] .stadToolbar button{font-size:13px}.stadKart button[data-eigedom]::before{display:none}}
 @media(max-width:350px){.stadKart[data-kart=garden] .stadToolbar{display:grid;grid-template-columns:1fr}.stadKart[data-kart=garden] .stadTools{margin-left:0}.stadTools,.stadViews{justify-content:space-between}}
 @media print{.stadToolbar,.stadNext,.stadMenu,.stadRead{display:none}.stadWindow.stor .stadBox{width:100%}.stadBox,.stadName b{print-color-adjust:exact}.stadKart{break-inside:avoid}}
-.findbar:has(#listAll:not([hidden])) .kartGaa{display:none}
+.searchField{flex:1;min-width:0;display:flex;align-items:center;gap:9px;min-height:44px;margin:6px 0;padding:0 13px;border:1px solid var(--edge);border-radius:12px;background:var(--soft);color:var(--mut);text-align:left;cursor:text}
+header nav [data-tool=sok].on{color:var(--green)}
+.searchField svg{flex:none;width:20px;height:20px}
+.searchField span{overflow:hidden;text-overflow:ellipsis}
+.searchField i{font-style:normal}
+.findbar button.searchField{font:16px var(--ui)}
+.searchField:focus-within{border-color:var(--green)}
+.findbar .searchField #find{min-height:42px;font:17px var(--ui);color:var(--ink)}
+#found section{margin-top:22px}
+#found h2{margin:0 0 4px;font:calc(21px*var(--heading-scale))/1.3 var(--ser)}
+#found h2 small{display:inline;margin-left:5px;color:var(--mut);font:calc(14px*var(--heading-scale)) var(--ui)}
+#found #summary{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#found .matches{align-items:start}
+#found .matches button{width:100%}
+#found .filter[hidden]{display:none}
+#found .filter button{padding:0 8px;margin:0 -8px}
+#found .filter .on{text-decoration:underline;text-underline-offset:6px}
+#listAll{padding:0 9px;margin:0 -9px;font-size:15px}
+html:has(#listAll){scroll-padding-top:calc(62px + var(--top))}
+.findbar:has(#listAll){position:sticky;top:0;z-index:3;background:var(--paper)}
+#found mark{background:none;color:inherit;font-weight:650}
+@media(min-width:751px){#found .matches button{font-size:calc(19px*var(--scale))}#found .matches small{font-size:calc(12px*var(--heading-scale))}}
+#found .showAll,#found .filter button,.searchNote{font-size:calc(1em*var(--heading-scale))}
+#found .showAll{min-height:44px;color:var(--green);border-top:1px solid var(--rule);width:100%;text-align:left}
+#found .picHit{display:flex;gap:12px;align-items:center}
+#found .picHit span{min-width:0;overflow-wrap:anywhere}
+#found .picHit small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#found .picHit img{flex:none;width:52px;height:52px;object-fit:cover;border-radius:3px}
+.searchNote{margin:18px 0 0;color:var(--mut);overflow-wrap:anywhere}
+#readerPanel[data-open=find]{flex-wrap:wrap}
+#readerPanel[data-open=find] [data-heile]{width:100%;text-align:left;border-top:1px solid var(--glassedge);min-height:44px}
 @media(max-width:390px){.grove .findbar{gap:9px}.grove .findbar .kartGaa,.grove .findbar button:last-child{font-size:14px}}
-@media(max-width:345px){.grove .findbar #find::placeholder{font-size:13px}.grove .findbar{gap:7px}.grove .findbar .wordmark{font-size:20px}}
+@media(max-width:345px){.searchField i{display:none}.findbar .searchField #find::placeholder{font-size:14px}.grove .findbar{gap:7px}.grove .findbar .wordmark{font-size:20px}}
 
 
 
@@ -1562,10 +1587,11 @@ const readerIcons={
  contents:'<path d="M7 5h15M7 12h15M7 19h15"/><path stroke-width="3" d="M2.4 5h.01M2.4 12h.01M2.4 19h.01"/>',
  save:'<path d="M5.5 3h13v18L12 16l-6.5 5z"/>',
  find:'<path d="M3 21V3h17v11"/><circle cx="11" cy="12" r="5"/><path d="m14.7 15.7 6.1 6.1"/>',
+ sok:'<circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.6 15.6 5.4 5.4"/>',
  type:'<path d="M2 10h9M6.5 10v11M10 4h12M16 4v17"/>',
  menu:'<path stroke-width="3.4" d="M4 12h.01M12 12h.01M20 12h.01"/>'
 }
-const toolNames={back:'attende',contents:'innhald',save:'lagre bokmerke',find:'finn på sida',type:'tekststorleik',menu:'fleire val'}
+const toolNames={back:'attende',contents:'innhald',save:'lagre bokmerke',find:'finn på sida',sok:'søk i heile arkivet',type:'tekststorleik',menu:'fleire val'}
 const toolIcon=k=>'<button data-tool="'+k+'" aria-label="'+toolNames[k]+'" title="'+toolNames[k]+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.45">'+readerIcons[k]+'</svg></button>'
 function getLocal(k,fallback){
  try{return JSON.parse(localStorage.getItem('raknes.'+k))??fallback}catch{return fallback}
@@ -2097,11 +2123,12 @@ function openTool(b){
   p.innerHTML=Object.keys(items).filter(id=>document.getElementById(id)).map(id=>'<button data-jump="'+id+'">'+items[id]+'</button>').join('')
  }
  if(k==='find'){
-  p.innerHTML='<input type="search" aria-label="finn i teksten" placeholder="finn i teksten" autocomplete="off"><output></output><button data-hit="-1">førre</button><button data-hit="1">neste</button>'
+  p.innerHTML='<input type="search" aria-label="finn i teksten" placeholder="finn i teksten" autocomplete="off"><output></output><button data-hit="-1">førre</button><button data-hit="1">neste</button><button data-heile>søk i heile arkivet</button>'
   searchWithin(p)
+  p.querySelector('[data-heile]').onclick=()=>navigate(searchLink(p.querySelector('input').value))
  }
  if(k==='menu'){
-  p.innerHTML=[-1,1].map(n=>neighbour(n)?'<button data-turn="'+n+'"><small>'+(n<0?'førre':'neste')+'</small>'+neighbour(n).title+'</button>':'').join('')+'<button data-tabto="tidslinje">tidslinje</button><button data-tabto="bokmerke">bokmerke</button><button data-tabto="tre">treet</button><button data-tabto="bilete">arkiv</button><button data-tabto="eldst">eldste ledd</button>'
+  p.innerHTML=[-1,1].map(n=>neighbour(n)?'<button data-turn="'+n+'"><small>'+(n<0?'førre':'neste')+'</small>'+neighbour(n).title+'</button>':'').join('')+'<button data-tabto="sok">søk i heile arkivet</button><button data-tabto="tidslinje">tidslinje</button><button data-tabto="bokmerke">bokmerke</button><button data-tabto="tre">treet</button><button data-tabto="bilete">arkiv</button><button data-tabto="eldst">eldste ledd</button>'
  }
 }
 document.addEventListener('click',e=>{if(!e.target.closest('.readingTools'))closeTool()})
@@ -2117,7 +2144,7 @@ function clippings(){
 }
 const shelves={bilete:'bilete',kart:'kart',utklipp:'utklipp',hefte:'heftet',filer:'last ned',om:'om'}
 function setNav(){
- const group=tab in shelves||tab==='om'?'bilete':tab==='person'||tab==='tre'||tab==='namn'||tab==='anetavla'?'tre':'soger'
+ const group=tab in shelves||tab==='om'?'bilete':tab==='person'||tab==='tre'||tab==='anetavla'?'tre':tab==='sok'?'sok':'soger'
  document.querySelectorAll('[data-tab]').forEach(b=>{
   b.classList.toggle('on',b.dataset.tab===group)
   if(b.dataset.tab===group)b.setAttribute('aria-current','page')
@@ -2143,7 +2170,7 @@ function resizeTable(){
  const page=document.getElementById('pedigree')
  if(!page)return
  const anchor=+page.dataset.anchor||0
- history.replaceState({tableBack:history.state?.tableBack,wide:page.querySelector('#paper').classList.contains('large')},'')
+ history.replaceState({picture:history.state?.picture,tableBack:history.state?.tableBack,wide:page.querySelector('#paper').classList.contains('large')},'')
  pedigree(+page.dataset.root,anchor)
 }
 function pedigree(root,focus){
@@ -2287,10 +2314,12 @@ function pedigree(root,focus){
 function navigate(dest,push=true,place=null){
  globalType(false)
  if(peek.open)peek.close()
+ const over=dlg.open&&history.state?.picture
  if(dlg.open)dlg.close()
+ if(!push&&history.state?.picture)history.replaceState({...history.state,picture:false},'')
  if(push&&location.hash!=='#'+dest){
-  savePlace()
-  history.pushState({...place,back:true},'','#'+dest)
+  if(!over)savePlace()
+  history[over?'replaceState':'pushState']({...place,back:true},'','#'+dest)
  }
  const [k,v,f]=dest.split('/')
  trackTime=null;readingNow=''
@@ -2303,16 +2332,28 @@ function navigate(dest,push=true,place=null){
  else if(k==='kart')show('kart')
  else if(k==='tre')go(P[+v]?+v:0)
  else if(k==='tidslinje'||k==='bokmerke'||k==='topp5')show('soger')
- else if(['namn','bilete','utklipp','hefte','soger','om','spor','eldst','filer'].includes(k))show(k)
+ else if(k==='sok'||k==='namn')show('sok')
+ else if(['bilete','utklipp','hefte','soger','om','spor','eldst','filer'].includes(k))show(k)
  else go(0)
  restorePlace(push?place:history.state)
+ if(push&&tab==='sok'&&!q)main.querySelector('#find').focus()
  if(k==='person'&&/^\d+$/.test(f)&&!(push?place:history.state)?.y){
   const el=document.getElementById('passage'+f)
   if(el){el.classList.add('target');requestAnimationFrame(()=>el.scrollIntoView({block:'start',behavior:'instant'}))}
  }
- document.title=(readingNow?main.querySelector('h1').innerText:tab==='tre'&&id?P[id].n:k==='topp5'?'sladder i slekta · topp 5':tab==='soger'?'tidslinje':tab==='tre'?'slektstre':(tab==='kart'||tab==='palmar')?main.querySelector('h1').innerText:shelves[tab]||tab)+' · raknes'
+ document.title=(readingNow?main.querySelector('h1').innerText:tab==='tre'&&id?P[id].n:k==='topp5'?'sladder i slekta · topp 5':tab==='soger'?'tidslinje':tab==='sok'?'søk':tab==='tre'?'slektstre':(tab==='kart'||tab==='palmar')?main.querySelector('h1').innerText:shelves[tab]||tab)+' · raknes'
 }
-window.onpopstate=()=>navigate(location.hash.slice(1)||'tre',false)
+// eit ope bilete er eit eige steg i historia, så «attende» lukkar biletet og ikkje sida
+let leaving=false,under,closedAt=0
+window.onpopstate=()=>{
+ if(leaving){leaving=false;return}
+ if(dlg.open&&!history.state?.picture&&location.hash===under){peek.close();dlg.close();return}
+ navigate(location.hash.slice(1)||'tre',false)
+}
+dlg.addEventListener('close',()=>{
+ closedAt=Date.now()
+ if(history.state?.picture){leaving=true;history.back()}
+})
 
 let id=0,tab='tre',filter=0,q='',opened
 function go(i){
@@ -2323,7 +2364,7 @@ function go(i){
 function show(t){
  if(dlg.open)dlg.close();tab=t;setNav()
  if(t==='tre')tree()
- if(t==='namn'){id=0;register()}
+ if(t==='sok')searchPage()
  if(t==='palmar')main.innerHTML="\u003cdiv class=\"palSide\">\u003cdiv class=\"palTopp\">\u003ch1>palmar si slekt\u003c/h1>\u003cp>frå garden på øvre raknes kan du fylgje slekta gjennom \u003ca href=\"#person/12\" data-tabto=\"person/12\">per\u003c/a> og \u003ca href=\"#person/13\" data-tabto=\"person/13\">elen\u003c/a>. i to av greinene på sandøya kjem me attende til dei same syskena.\u003c/p>\u003cnav aria-label=\"om palmar\">\u003ca href=\"#person/6\" data-tabto=\"person/6\">om palmar\u003c/a>\u003ca href=\"#tre/6\" data-tabto=\"tre/6\">slektstreet\u003c/a>\u003ca href=\"#hefte\" data-tabto=\"hefte\">heftet hans\u003c/a>\u003ca href=\"#kart\" data-tabto=\"kart\">alle karta\u003c/a>\u003c/nav>\u003c/div>\u003cdiv class=\"palVal\">\u003ch2>to vegar frå sandøya\u003c/h2>\u003cp>«min kiære svigerfader» står det i kårbrevet frå 1805. med dei orda på plass kan me sjå korleis foreldra til per var femmenningar.\u003c/p>\u003ca href=\"#soge/230\" data-tabto=\"soge/230\">sjå dei to rekkjene →\u003c/a>\u003ca href=\"#soge/233\" data-tabto=\"soge/233\">kvar var knut fødd? →\u003c/a>\u003c/div>"+stadkart.tun()+palmarTales()+"\u003cdiv class=\"palDel\">\u003ch2>stadene\u003c/h2>\u003cdetails class=\"palRad\">\u003csummary>frå tunet til øyane \u003csmall>16\u003c/small>\u003c/summary>\u003cdiv>\u003ca href=\"#kart/garden/heim\" data-tabto=\"kart/garden/heim\">husa på øvre raknes\u003c/a>\u003ca href=\"#kart/krins/ovre\" data-tabto=\"kart/krins/ovre\">frå tunet til sjøen\u003c/a>\u003ca href=\"#kart/sjo/pal\" data-tabto=\"kart/sjo/pal\">der færingen låg\u003c/a>\u003ca href=\"#kart/vest/kval\" data-tabto=\"kart/vest/kval\">frå vik til vik\u003c/a>\u003ca href=\"#kart/oversyn/ovre\" data-tabto=\"kart/oversyn/ovre\">frå raknes til orvika\u003c/a>\u003ca href=\"#kart/tangen/tang\" data-tabto=\"kart/tangen/tang\">to bruk på raknestangen\u003c/a>\u003ca href=\"#kart/vik/rab\" data-tabto=\"kart/vik/rab\">rundt orvika\u003c/a>\u003ca href=\"#kart/to/sol\" data-tabto=\"kart/to/sol\">soltun og myrstad\u003c/a>\u003ca href=\"#kart/oya/tang\" data-tabto=\"kart/oya/tang\">frå garden til skulen\u003c/a>\u003ca href=\"#kart/skule/skulen\" data-tabto=\"kart/skule/skulen\">på kvar si side av sundet\u003c/a>\u003ca href=\"#kart/ute/nedre\" data-tabto=\"kart/ute/nedre\">frå øya til fastlandet\u003c/a>\u003ca href=\"#kart/band/hole\" data-tabto=\"kart/band/hole\">frå hole til raknestangen\u003c/a>\u003ca href=\"#kart/hav/sand\" data-tabto=\"kart/hav/sand\">frå raknes til sandøya\u003c/a>\u003ca href=\"#kart/nedre/mal\" data-tabto=\"kart/nedre/mal\">løpenummer 176 og 177\u003c/a>\u003ca href=\"#kart/aust/mal\" data-tabto=\"kart/aust/mal\">frå nedre raknes til løneset\u003c/a>\u003ca href=\"#kart/huso/huso\" data-tabto=\"kart/huso/huso\">frå husøya til hole\u003c/a>\u003c/div>\u003c/details>\u003c/div>"+palmarKin()+"\u003c/div>"
  if(t==='kart')stadkart.atlas()
  if(t==='bilete')photoAlbum()
@@ -2542,30 +2583,18 @@ const stadkart=(()=>{
  function bio(i){
    return at(people,i)?module(...people[i]):''
  }
- // stader der kvart ord i søket står i namnet på garden, kartet eller området
- const find=words=>Object.keys(places).filter(k=>!places[k].kart&&closest(k)&&words.some(w=>norm(places[k].t).includes(w))).map(k=>[k,closest(k)]).filter(([k,q])=>words.every(w=>norm([places[k].t,series[q].kort,areas[areaOf(q)]].join(' ')).includes(w))).sort((a,b)=>(folk[b[0]]?.length||0)-(folk[a[0]]?.length||0)).map(([k,q])=>({url:atlasLink(q,k),title:places[k].t,note:series[q].kort+(folk[k]?' · '+many(folk[k].length,'person','personar'):'')}))
+ const list=()=>Object.keys(places).filter(k=>!places[k].kart&&closest(k)).map(k=>{
+   const q=closest(k),n=folk[k]?.length||0
+   return {url:atlasLink(q,k),title:places[k].t,note:series[q].kort+(n?' · '+many(n,'person','personar'):''),near:series[q].kort+' '+areas[areaOf(q)],text:places[k].d,n}
+ })
  const areaOfStory=i=>at(articles,i)?areaOf(articles[i][0][1]):'',areaOfPerson=i=>at(people,i)?areaOf(people[i][0]):''
- return {atlas,story,bio,handle,find,areas,areaOfStory,areaOfPerson,tun:()=>module('garden','loe','maal')}
+ return {atlas,story,bio,handle,list,areas,areaOfStory,areaOfPerson,tun:()=>module('garden','loe','maal')}
 })()
 
 function tree(){
  const home=!id
- q='';filter=0;expanded=false
- main.innerHTML='<div class="grove"><div class="findbar"><button class="wordmark" data-tabto="tre">raknes</button><input id="find" type="search" autocomplete="off" placeholder="søk i '+all.length+' namn" aria-label="søk etter namn, gard, yrke eller år"><button id="listAll" hidden>lukk</button><button class="kartGaa" data-tabto="kart">kart</button>'+'<button data-tabto="'+tableLink(id)+'">anetavla</button>'+'</div><div id="found" hidden><div class="filter"></div><small id="summary" aria-live="polite"></small><div class="matches"></div></div><div id="branchview"><div id="canopy" tabindex="0" aria-label="slektstre"><div id="stage"></div></div><div class="treeactions"><button id="widen">fleire ledd</button>'+(home?'<button data-img="martapal">brurebiletet · 1968</button>':'')+'<button data-tabto="eldst">eldste ledd</button></div>'+(home?'<a class="sourcePick" href="#palmar" data-tabto="palmar"><small>palmar si slekt</small><span>'+palmarStories.flatMap(t=>t[1]).length+' soger og '+palmarAncestors().flat().length+' anar</span><span aria-hidden="true">→</span></a><a class="sourcePick" href="#kart/garden" data-tabto="kart/garden"><small>kart og bilete</small><span>heime på øvre raknes</span><span aria-hidden="true">→</span></a><a class="sourcePick" href="#soge/117" data-tabto="soge/117"><small>frå kjeldene</small><span>var siri dotter til ola med hatten?</span><span aria-hidden="true">→</span></a>':personSection(id))+'</div></div>'
- const find=document.querySelector('#find'),list=document.querySelector('#listAll')
- const searching=on=>{
-  document.querySelector('#found').hidden=!on
-  document.querySelector('#branchview').hidden=on
-  list.hidden=!on
-  list.nextElementSibling.hidden=on
-  if(on){q=find.value;results()}
-  else{find.value='';filter=0;q='';find.blur();draw()}
- }
- find.onfocus=()=>{if(list.hidden)searching(true)}
- find.oninput=()=>searching(true)
- find.onsearch=()=>{if(!find.value&&document.activeElement!==find)searching(false)}
- find.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();searching(false)}}
- list.onclick=()=>searching(false)
+ expanded=false
+ main.innerHTML='<div class="grove"><div class="findbar"><button class="wordmark" data-tabto="tre">raknes</button><button class="searchField" data-tabto="sok">'+searchIcon+'<span>søk<i> i arkivet</i></span></button><button class="kartGaa" data-tabto="kart">kart</button>'+'<button data-tabto="'+tableLink(id)+'">anetavla</button>'+'</div><div id="branchview"><div id="canopy" tabindex="0" aria-label="slektstre"><div id="stage"></div></div><div class="treeactions"><button id="widen">fleire ledd</button>'+(home?'<button data-img="martapal">brurebiletet · 1968</button>':'')+'<button data-tabto="eldst">eldste ledd</button></div>'+(home?'<a class="sourcePick" href="#palmar" data-tabto="palmar"><small>palmar si slekt</small><span>'+palmarStories.flatMap(t=>t[1]).length+' soger og '+palmarAncestors().flat().length+' anar</span><span aria-hidden="true">→</span></a><a class="sourcePick" href="#kart/garden" data-tabto="kart/garden"><small>kart og bilete</small><span>heime på øvre raknes</span><span aria-hidden="true">→</span></a><a class="sourcePick" href="#soge/117" data-tabto="soge/117"><small>frå kjeldene</small><span>var siri dotter til ola med hatten?</span><span aria-hidden="true">→</span></a>':personSection(id))+'</div></div>'
  document.querySelector('#widen').onclick=()=>{expanded=!expanded;draw()}
  draw()
 }
@@ -2621,36 +2650,219 @@ function draw(){
  stage.insertAdjacentHTML('afterbegin','<svg width="100%" height="100%" aria-hidden="true"><path fill="none" stroke="#7c9486" stroke-width="1" d="'+lines+'"/></svg>')
  view.scrollLeft=(total-w)/2
 }
-function register(){
- tree()
- document.querySelector('#find').focus()
-}
+// søket dekkjer folk, soger, stader og bilete. eit treff i namnet eller tittelen tel meir enn eit treff i teksten
+const searchIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7">'+readerIcons.sok+'</svg>'
+const searchLink=word=>'sok'+(word.trim()?'/'+encodeURIComponent(word.trim()):'')
+const groupNames={personar:'personar',stader:'stader på kartet',soger:'soger',bilete:'bilete og utklipp',omtale:'nemnt på personsidene'}
+let shown=new Set(),haystack,nameWords,pause
+const heaps=[]
 function norm(t){return t.toLowerCase().replaceAll('ø','o').replaceAll('æ','ae').normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-// setninga ordet står i, når det ikkje er med i namnet
-function foundIn(i,parts){
- const name=norm(P[i].n),word=parts.find(s=>!name.includes(s)),tales=(mentions[i]||[]).filter(u=>u.startsWith('soge/')).map(u=>'soge · '+S[u.slice(5)].title)
- const text=[P[i].job,P[i].t,...(events[i]||[]).map(t=>(t[0]?t[0]+' · ':'')+t[1]),...tales].filter(Boolean).flatMap(t=>t.split(/(?<=[.!?])\s+(?=[A-ZÆØÅ«])/u)).find(t=>norm(t).includes(word))
- if(!text||text.length<125)return text||''
- const from=text.lastIndexOf(' ',Math.max(0,norm(text).indexOf(word)-45))+1
- return (from?'… ':'')+text.slice(from,from+115).replace(/\s+\S*$/,'')+' …'
+const letters=t=>' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u0309\u030b-\u036f]/g,'').normalize('NFC').replace(/[^a-zæøå0-9]+/g,' ').trim()+' '
+const plain=t=>t.replaceAll('ø','o').replaceAll('æ','ae').replaceAll('å','a')
+// ulike skrivemåtar vert like: kasper og casper, rachnes og raknes, jaastad og jåstad, persdatter og persdotter, knud og knut
+const fold=t=>t.replaceAll('aa','å').replaceAll('gård','gard').replaceAll('ø','o').replace(/æ|ae/g,'e').replaceAll('datter','dotter').replace(/son\b/g,'sen').replace(/\Bd/g,'t').replaceAll('ph','f').replace(/[cq]/g,'k').replaceAll('w','v').replaceAll('x','ks').replaceAll('z','s').replace(/[jy]/g,'i').replace(/h(?![aeiouå])/g,'').replace(/([b-df-hj-np-tv])h/g,'$1').replace(/ gi(?=[aeouå])/g,' i').replace(/([a-z])\1+/g,'$1')
+// sida er på nynorsk. nokre vanlege bokmålsord gir dei same treffa, og register og søkjeord går gjennom det same bytet
+const nynorsk=t=>t.replaceAll('kirken ','kyrkja ').replaceAll('kirke','kyrkje').replaceAll('skole','skule').replaceAll('bryllupsbilde','brurebilde').replaceAll('bryllup','bryllaup').replaceAll('bruden ','brura ').replaceAll('brude','brure').replace(/bilde(r|t|ne)?/g,'bilete').replaceAll('søster','syster').replaceAll('navn','namn').replace(/ melk(?!i)/g,' mjølk').replaceAll(' enken ',' enkja ').replace(/ enke(?!l)/g,' enkje').replaceAll('sykepl','sjukepl').replace(/(lær|fisk|bruk|plei)er(en)? /g,'$1ar$2 ').replaceAll('otterø','otrø')
+// kvar tekst i tre former: utan æ, ø og å, med ulike skrivemåtar like, og slik han står
+const forms=t=>{const s=nynorsk(letters(t));return [plain(s),fold(s),s]}
+// kvar oppføring har tre lag: tittelen, det som står attmed, og heile teksten. seen er det ein ser på lina i trefflista
+function buildSearch(){
+ const add=(group,key,head,near,seen,texts,tie=0)=>{
+  texts=texts.filter(Boolean)
+  const [a,b,c]=[head,near,texts.join(' ')].map(t=>nynorsk(letters(t))),old=fold(a)
+  return {group,key,seen,texts,tie,tiers:[[plain(a),old,a],[plain(a+b),old+fold(b),a+b],[plain(a+b+c),'',a+b+c]]}
+ }
+ const tales=k=>(mentions[k]||[]).filter(u=>u.startsWith('soge/')).map(u=>'soge · '+S[u.slice(5)].title)
+ const life=k=>(events[k]||[]).map(t=>(t[0]?t[0]+' · ':'')+t[1])
+ const unlink=t=>t.replace(/\[\w+\|(.+?)\]/g,'$1')
+ const names=ids=>ids.map(i=>P[i].n).join(', ')
+ // etternamna i familien: elen tangen er òg elen raknes
+ const family=i=>unique(P[i].c.flatMap(c=>[c,...P[c].a]).map(k=>P[k].n.split(' ').pop())).join(' ')
+ return [
+  ...all.map(i=>add('personar',i,[P[i].n,...(aliasMap[i]||[])].join(' · '),[P[i].alias,P[i].job,years(i).replace(/\D+/g,' '),family(i)].join(' '),P[i].n+' '+years(i),[P[i].job,P[i].t,...life(i),...tales(i),...unique(references(i).map(k=>transcripts[k]?.[0]?.[1]).filter(Boolean)).map(t=>'skriven «'+t+'»')],i===6||i===7?0:-Math.min(99,...familyPaths(i).map(a=>a.length)))),
+  ...Object.entries(guests).map(([k,g])=>add('personar',k,g[0],'',g[0],[g[1],...life(k),...tales(k)],-100)),
+  ...stadkart.list().map(t=>add('stader',t,t.title,t.near,t.title+' '+t.note,[t.text],t.n)),
+  ...(chronicleItems??=chronicle()).filter(t=>t.group!=='liv').map(t=>{
+   const [k,j]=t.url.split('/'),x=k==='soge'?S[j]:notes[j],sources=x.refs.map(r=>'kjelde · '+R[r][0]),seen=t.title+' '+t.year+' '+t.where
+   if(k!=='soge')return add('soger',t,t.title,t.year+' '+t.where,seen,[...x.body.map(unlink),unlink(x.verdict||''),...sources])
+   return add('soger',t,t.title,[t.year,t.where,x.place,names(x.ids)].join(' '),seen,[...x.paras,x.kin?.[1],...(x.cuts||[]).map(c=>c[1]+' · '+c[2]),x.ids.length?'om '+names(x.ids):'',...sources])
+  }),
+  ...unique([...albumKeys,...pages,...archive]).map(k=>add('bilete',k,F[k][0],['bilete foto',picSource(k),R[k]?.[0],names(F[k][1])].join(' '),F[k][0]+' '+picSource(k),[album[k]?.[1],F[k][1].length?'om '+names(F[k][1]):'']))
+ ]
+}
+const picSource=k=>ispage(k)?'heftet, side '+k.slice(2):R[k]?.[0]||''
+// 4 er heile ordlyden, 3 heile ord, 2 byrjinga på ord og 1 inne i ord. i teksten må ord på ein til tre bokstavar stå heile eller med ei bøying
+const endings=['en','et','a','ar','er','ane','ene','s']
+const oneHit=(t,w,body)=>!t.includes(w)?0:t.includes(' '+w+' ')?3:!body||w.length>3?t.includes(' '+w)?2:w.length>3?1:0:w[1]&&t.includes(' '+w)&&endings.some(s=>t.includes(' '+w+s+' '))?2:0
+const hit=(t,words,body)=>{
+ let least=3
+ for(const w of words)if(!(least=Math.min(least,oneHit(t,w,body))))return 0
+ return least>2&&t.includes(' '+words.join(' ')+' ')?4:least
+}
+// 5 til 7 er skrive likt, 3 og 4 er ein annan skrivemåte, og 1 er berre inne i eit ord. den som skriv å, får ikkje treff på a: «får» er ikkje far
+const rate=([bare,old,full],[words,folded,ring],body)=>{
+ const n=[0,1,5,6,7][hit(ring?full:bare,words,body)]
+ return n>4?n:Math.max(n,[0,1,3,4,4][hit(old,folded,true)])
+}
+const queryWords=text=>{
+ const words=nynorsk(letters(text)).split(' ').filter(Boolean).slice(0,12)
+ return [words,words.map(w=>fold(' '+w+' ').trim()||w),/[æøå]/.test(words)]
+}
+const eachWord=([words,folded,ring])=>words.map((w,j)=>[[w],[folded[j]],ring])
+// desse orda skal ikkje stengje for den det er spurt om: «når vart palmar fødd» er palmar
+const small=new Set('på i til frå fra av og er var vart ble blei med om sin si sitt seg kven hvem kva hva når kor kvar hvor heiter heitte heter het hette gift gifta gifte fødd født død døde døydde budde bodde gammal gammel mor mora moren far faren bror broren syster systera systeren son sønn dotter datter barn barna born borna foreldre foreldra foreldrene sysken søsken kona kone mannen mann bestefar bestemor bilete biletet bileta foto andre første fyrste'.split(' '))
+const wholeText=e=>[e.tiers[2][0],e.old??=fold(e.tiers[2][2]),e.tiers[2][2]]
+// all teksten i éin streng, så eit ord som ikkje finst nokon stad, er avgjort med ein gong
+const heap=wide=>heaps[+wide]??=[0,1,2].map(n=>haystack.map(e=>(wide?wholeText(e):e.tiers[n===1?1:2])[n]).join(' '))
+function search(words,wide=false){
+ haystack??=buildSearch()
+ if(eachWord(words).some(one=>!rate(heap(wide),one)))return []
+ return haystack.flatMap(e=>{
+  let score=0,tier=0
+  for(let n=0;n<3;n++){
+   const r=rate(n===2&&wide?wholeText(e):e.tiers[n],words,n===2),s=r>1?(3-n)*10+r:r*(3-n)
+   if(s>score){score=s;tier=n}
+   if(r>1)break
+  }
+  if(!score)return []
+  if(tier===2)score+=Math.min(99,words[0].reduce((n,w)=>n+e.tiers[2][words[2]?2:0].split(' '+w).length-1,0))/100
+  return [{...e,tier,score,group:e.group==='personar'&&tier===2?'omtale':e.group}]
+ }).sort((a,b)=>b.score-a.score||b.tie-a.tie)
+}
+// den fyrste setninga med flest av desse orda, og orda utheva
+function quote(e,near){
+ const lines=e.texts.flatMap(t=>t.startsWith('kjelde · ')?[t]:t.split(/(?<=\p{L}{4}[.!?])\s+/u)).map(s=>[s,forms(s)])
+ for(const least of [5,3,1]){
+  const count=f=>near.filter(one=>rate(f,one,true)>=least).length
+  const [n,s]=lines.reduce((best,[s,f])=>{const n=count(f);return n>best[0]?[n,s]:best},[0,''])
+  if(!n)continue
+  const m=[...s.matchAll(/[\p{L}\d]+/gu)].find(m=>count(forms(m[0])))
+  const from=m.index>70?s.lastIndexOf(' ',m.index-45)+1:0,to=s.length-from<135?s.length:Math.max(m.index+m[0].length,s.lastIndexOf(' ',from+120))
+  return (from?'… ':'')+s.slice(from,to).split(/([\p{L}\d]+)/u).map((w,j)=>j%2&&count(forms(w))?'<mark>'+esc(w)+'</mark>':esc(w)).join('')+(to<s.length?' …':'')
+ }
+ return ''
+}
+const personRow=(i,extra='')=>link(i,P[i].n+'<small>'+[years(i),rel(i),familyPaths(i).length>1?familyPaths(i).length+' vegar':'',uncertain(i)||reservation(i)?'tolka line':''].filter(Boolean).join(' · ')+'</small>'+extra)
+// kvifor er lina med, når ein ikkje ser orda på henne? eit anna namn, ei setning, eller namnet til ein i familien
+function reason(e,words){
+ const seen=forms(e.seen),near=eachWord(words).filter(one=>rate(seen,one)<2),p=P[e.key]
+ if(!near.length)return ''
+ const called=p&&aliasMap[e.key]?.find(t=>rate(forms(t),words)>1)
+ if(called)return 'òg kalla '+esc(called)
+ const kin=p&&p.c.flatMap(c=>[c,...P[c].a]).find(i=>near.some(one=>rate(forms(P[i].n),one)>1))
+ return quote(e,near)||(kin?'familie med '+esc(P[kin].n):'')
+}
+function searchRow(e,words){
+ const {key:k,group}=e,why=reason(e,words),line=why&&'<small class="foundIn">'+why+'</small>'
+ if(group==='stader')return '<button class="farmHit" data-tabto="'+k.url+'">'+esc(k.title)+'<small>'+esc(k.note)+'</small>'+line+'</button>'
+ if(group==='soger')return '<button data-tabto="'+k.url+'">'+esc(k.title)+'<small>'+esc((k.label==='ca.'?'ca. ':'')+k.year+(k.label&&k.label!=='ca.'?k.label:'')+' · '+k.where)+'</small>'+line+'</button>'
+ if(group==='bilete')return '<button class="picHit" data-img="'+k+'"><img loading="lazy" alt="" src="'+F[k][2]+'"><span>'+esc(F[k][0])+'<small>'+esc(picSource(k))+'</small>'+line+'</span></button>'
+ return P[k]?personRow(k,line):guestButton(k,guests[k][0]+'<small>historisk person · utanfor anetalet</small>'+line)
+}
+// eitt teikn feil i eit namn: plamar er palmar, og helen er elen
+function slip(a,b){
+ let i=0
+ while(i<a.length&&a[i]===b[i])i++
+ const x=a.slice(i),y=b.slice(i)
+ return i?x.slice(1)===y||x===y.slice(1)||x.slice(1)===y.slice(1)||x[0]===y[1]&&x[1]===y[0]&&x.slice(2)===y.slice(2):a==='h'+b
+}
+const names=()=>nameWords??=Object.entries(all.flatMap(i=>letters(P[i].n).trim().split(' ')).reduce((o,n)=>(o[n]=(o[n]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]).map(([n])=>[n,fold(' '+n+' ').trim()])
+function rightName(w){
+ const f=fold(' '+w+' ').trim()
+ return names().find(([n,g])=>g.length>3&&(slip(w,n)||w.length>5&&slip(f,g)))?.[0]||w
+}
+// dei same orda med eitt namn retta, når det då finst ein slik person: elin tangen er elen tangen
+function nearPerson(words){
+ const alike=(n,w)=>n[0]===w[0]
+ for(const [j,w] of words[0].entries())if(w.length>3)for(const [n] of [...names()].sort(([a],[b])=>alike(b,w)-alike(a,w)))if(n.length>3&&n!==w&&slip(w,n)){
+  const one=queryWords(words[0].map((x,k)=>k===j?n:x).join(' '))
+  if(haystack.some(e=>e.group==='personar'&&rate(e.tiers[1],one)>4))return one
+ }
+}
+// ingen treff: ta med gamle skrivemåtar i heile teksten, rett eitt teikn i eit namn, kort ned ord som ikkje finst, og ta til sist bort ord
+function loosely(words){
+ let found=search(words,true),some=words[0]
+ if(found.length)return [found,words]
+ const known=(w,least)=>rate(heap(true),queryWords(w),true)>least
+ some=some.map(w=>w.length<5||known(w,0)?w:rightName(w)).map(w=>[0,1,2,3].map(n=>w.slice(0,w.length-n)).find((s,n)=>n?s.length>4&&known(s,1):s.length>2&&known(s,0))).filter(Boolean)
+ while(some.length){
+  words=queryWords(some.join(' '))
+  found=search(words,true).filter(e=>e.score>9)
+  if(found.length)return [found,words]
+  some.splice(some.reduce((k,w,j)=>w.length<some[k].length?j:k,0),1)
+ }
+ return [[],words]
+}
+const ahead=(a,b)=>[...a,...b.filter(e=>!a.some(x=>x.key===e.key))]
+// svaret på det ein skreiv: treffa, orda dei er funne på, og ei melding når det ikkje er dei same orda
+function answer(typed){
+ let words=queryWords(typed),found=words[0].length?search(words):[],note=''
+ // eit treff berre inne i eit ord tel ikkje: «hanne» er ikkje johannes
+ const person=e=>e.group==='personar'&&e.score>9,asked=words[0],lean=queryWords(asked.filter(w=>!small.has(w)).join(' '))
+ if(!lean[0].length)return [found,words,note]
+ if(lean[0].length<asked.length&&!found.some(person)){
+  const pictures=asked.some(w=>/^(bilet|foto)/.test(w))
+  found=ahead(search(lean).filter(e=>!found.length||person(e)||pictures&&e.group==='bilete'),found)
+ }
+ // «fødd 1876» er den som vart fødd då, og ikkje den som døydde
+ const field=asked.some(w=>/^fød[dt]$/.test(w))?'b':asked.some(w=>/^(død|døde|døydde)$/.test(w))?'d':'',year=lean[0].find(w=>/^\d{4}$/.test(w))
+ if(field&&year){const right=e=>String(P[e.key]?.[field]).includes(year);found.sort((a,b)=>right(b)-right(a))}
+ words=lean
+ if(words[0].length>1&&!found.some(person)){
+  const near=nearPerson(words)
+  if(near)return [ahead(search(near).filter(person),found),near,'ingen person på «'+typed+'». her er «'+near[0].join(' ')+'» òg.']
+ }
+ if(!found.length){
+  [found,words]=loosely(words)
+  const used=words[0].join(' ')
+  if(found.length&&used!==letters(typed).trim())note='ingen treff på «'+typed+'». her er treffa på «'+used+'».'
+ }
+ return [found,words,note]
 }
 function results(){
- document.querySelector('.filter').innerHTML=[0,-3,12,13,14,15,-1,-2].map(k=>'<button data-f="'+k+'" class="'+(k===filter?'on':'')+'">'+(k===0?'alle':k===-3?'sist tilføyd':k===-1?'fleire vegar':k===-2?'familieheftet':branch[k])+'</button>').join('')
- const parts=norm(q).trim().split(/\s+/)
- const matches=all.filter(i=>{let a=P[i];return (!filter||(filter===-3?newIds.includes(i):filter===-1?familyPaths(i).length>1:filter===-2?a.s.some(ispage):a.r.some(t=>t[3]===filter)))&&parts.every(s=>!s||searchWords(i).includes(s))})
- const typed=q.trim().length>1,named=t=>parts.every(s=>norm(t).includes(s))
- const rank=new Map(matches.map(i=>[i,!typed?0:!named([P[i].n,...(aliasMap[i]||[])].join(' '))?3:norm(P[i].n).startsWith(parts[0])?0:1]))
- matches.sort((a,b)=>rank.get(a)-rank.get(b)||P[a].n.localeCompare(P[b].n,'nn')||years(a).localeCompare(years(b)))
- document.querySelector('#summary').textContent=matches.length===all.length?'':matches.length+' av '+all.length
- const rows=matches.map(i=>[rank.get(i),link(i,P[i].n+'<small>'+[years(i),rel(i),familyPaths(i).length>1?familyPaths(i).length+' vegar':'',uncertain(i)||reservation(i)?'tolka line':''].filter(Boolean).join(' · ')+'</small>'+(rank.get(i)===3?'<small class="foundIn">'+esc(foundIn(i,parts))+'</small>':''))])
- if(q.trim()&&!filter){
-  const entries=Object.entries(guests).filter(([k])=>parts.every(t=>searchWords(k).includes(t)))
-  rows.push(...entries.map(([k,g])=>[named(g[0])?2:4,guestButton(k,g[0]+'<small>historisk person · utanfor anetalet</small>')]))
-  if(entries.length)document.querySelector('#summary').textContent+=' · '+entries.length+' i granskinga'
+ const typed=q.trim(),box=document.querySelector('#hits'),chips=document.querySelector('.filter'),held=chips.contains(document.activeElement)
+ chips.hidden=!!typed&&!filter
+ chips.innerHTML=[0,-3,12,13,14,15,-1,-2].map(k=>'<button data-f="'+k+'" aria-pressed="'+(k===filter)+'" class="'+(k===filter?'on':'')+'">'+(k===0?'alle':k===-3?'sist tilføyd':k===-1?'fleire vegar':k===-2?'familieheftet':branch[k])+'</button>').join('')
+ if(held)chips.querySelector('.on').focus({preventScroll:true})
+ // skjermlesaren får éi melding når ein har stogga å skrive
+ const say=t=>{clearTimeout(pause);pause=setTimeout(()=>{const s=document.querySelector('#summary');if(s)s.textContent=t},600)}
+ const [found,words,note]=answer(typed),told=note&&'<p class="searchNote">'+esc(note)+'</p>'
+ if(!typed||filter){
+  const fits=i=>!filter||(filter===-3?newIds.includes(i):filter===-1?familyPaths(i).length>1:filter===-2?P[i].s.some(ispage):P[i].r.some(t=>t[3]===filter))
+  const rows=typed?found.filter(e=>P[e.key]&&fits(e.key)).map(e=>searchRow(e,words)):all.filter(fits).sort((a,b)=>P[a].n.localeCompare(P[b].n,'nn')||years(a).localeCompare(years(b))).map(i=>personRow(i))
+  say((rows.length?note+' ':'')+rows.length+' namn')
+  box.innerHTML=rows.length?told+'<section data-gruppe="namn"><h2>namneregister <small>'+(rows.length<all.length?rows.length+' av ':'')+all.length+'</small></h2><div class="matches">'+rows.join('')+'</div></section>':'<p class="searchNote">ingen treff i dette utvalet. vel «alle» for å søkje i heile arkivet.</p>'
+  return
  }
- const farms=typed&&!filter?stadkart.find(parts).slice(0,5):[]
- document.querySelector('.matches').innerHTML=farms.map(t=>'<button class="farmHit" data-tabto="'+t.url+'">'+t.title+'<small>på kartet · '+t.note+'</small></button>').join('')+rows.sort((a,b)=>a[0]-b[0]).map(r=>r[1]).join('')||'<p>ingen treff. prøv eit kortare namn eller vel alle.</p>'
- if(q.trim()&&oldLine.some(t=>norm(t.join(' ')).includes(norm(q.trim()))))document.querySelector('.matches').insertAdjacentHTML('beforeend','<button class="accent" data-tabto="spor">sjå torsnessporet<small>mogleg familie i mellomalderen</small></button>')
+ // stader som berre har ordet i omtalen, kjem etter sogene og bileta
+ const late=([k,a])=>k==='omtale'?2:k==='stader'&&a[0].tier===2?1:0
+ const groups=Object.keys(groupNames).map(k=>[k,found.filter(e=>e.group===k)]).filter(([,a])=>a.length).sort((a,b)=>late(a)-late(b))
+ say(note+' '+(groups.map(([k,a])=>groupNames[k]+' '+a.length).join(', ')||'ingen treff'))
+ box.innerHTML=told+groups.map(([k,a])=>{
+  const some=shown.has(k)||a.length<9?a:a.slice(0,6)
+  return '<section data-gruppe="'+k+'"><h2>'+groupNames[k]+' <small>'+a.length+'</small></h2><div class="matches">'+some.map(e=>searchRow(e,words)).join('')+'</div>'+(some.length<a.length?'<button class="showAll" data-all="'+k+'" aria-label="vis alle '+a.length+' · '+groupNames[k]+'">vis alle '+a.length+'</button>':'')+'</section>'
+ }).join('')||'<p class="searchNote">ingen treff på «'+esc(typed)+'». prøv færre ord eller ein annan skrivemåte.</p>'
+ if(typed.length>2&&oldLine.some(t=>norm(t.join(' ')).includes(norm(typed))))box.insertAdjacentHTML('beforeend','<div class="matches"><button class="accent" data-tabto="spor">sjå torsnessporet<small>mogleg familie i mellomalderen</small></button></div>')
+}
+function searchPage(){
+ try{q=decodeURIComponent(location.hash.slice(1).split('/').slice(1).join('/'))}catch{q=''}
+ filter=0;shown=new Set()
+ main.innerHTML='<div class="grove"><div class="findbar"><label class="searchField">'+searchIcon+'<input id="find" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="folk, soger, stader og bilete" aria-label="søk i folk, soger, stader og bilete"></label><button id="listAll">lukk</button></div><div id="found"><small id="summary" aria-live="polite"></small><div class="filter"></div><div id="hits"></div></div></div>'
+ const find=main.querySelector('#find')
+ find.value=q
+ find.oninput=()=>{if(q!==find.value){shown.clear();scrollTo(0,0)}q=find.value;results()}
+ find.onchange=()=>{if(tab==='sok'){history.replaceState(history.state,'','#'+searchLink(q));savePlace()}}
+ find.onkeydown=e=>{if(e.key==='Enter')find.blur()}
+ // «lukk» i biletvisaren ligg på same staden. eit trykk for mykje der skal ikkje lukke søket òg
+ main.querySelector('#listAll').onclick=()=>{if(Date.now()-closedAt>400)returnFromDetail()}
+ main.querySelector('#hits').onclick=e=>{
+  const k=e.target.closest('[data-all]')?.dataset.all
+  if(!k)return
+  shown.add(k);results()
+  main.querySelector('[data-gruppe='+k+'] .matches').children[6].focus({preventScroll:true})
+ }
+ results()
+ setTimeout(()=>{haystack??=buildSearch();setTimeout(heap,0,true)},300)
 }
 const oldLine=[
 ['viking rike','kring år 1200','eldst i brevet. «audghe» er tilnamnet. tida er rekna ut frå generasjonane, og fødselsåret er ukjent.','rn238 dn192 j923'],
@@ -2678,7 +2890,7 @@ function trail(){
 }
 
 function about(){
- main.innerHTML='<div class="guide"><h1>om arkivet</h1><p><a href="#soge/117" data-tabto="soge/117">frå kjeldene · var siri dotter til ola med hatten?</a></p><p>palmar raknes og martha gjerald knyter saman greinene frå romsdal og vestland. treet viser dei familiebanda me har kjelder til. somme sysken og born manglar. namna på gardane skil folk med same namn.</p><p>trykk på eit namn for å sjå personkortet. vel «opne personsida» for å lese meir eller «vis i treet» for å byte utgangspunkt. dra langs årstala i tidslinja for å hoppe mellom hundreåra.</p><details class="install"><summary>på iphone</summary><p>opne sida i safari, vel del og «legg til på heimskjermen». etter fyrste besøk kan du bla i treet og lese forteljingane utan nett. bilete og nedlastingar kan krevje nett.</p></details><h3>hovland i hardanger</h3><p>ei av dei fire lengste linene går til '+link(1934628,'gunnar stork')+' på 1300-talet. fleire av ledda byggjer på ei attforteljing frå 1579 av eit eldre brev. dei bevarte kjøpsbreva viser kven som handla jord. dei stadfestar ikkje alle ledda. '+taleLink(9)+'</p><h3>til mellomalderen</h3><p>på valen-greina byggjer sambandet til '+link(114970,'fartegn matsson')+' på ei tolking av arvesaka i 1578. på sandven-greina er plasseringa av kjerstin uviss. sjå '+enterSpur+' for den moglege fortsetjinga.</p><h3>to syskenpar i hardanger</h3><p>i vigsla i 1832 står namna på dei to fedrane til '+link(118,'halldor')+' og '+link(119,'guri')+'. på espe finn me fedrane att som brør. to generasjonar lenger bak møtest linene på nytt. '+link(1889,'kari')+' på espe og '+link(1890,'åmund')+' på bu var sysken frå aga. difor er det fire vegar frå martha til '+link(3778,'lars torgilsson aga')+' og '+link(3779,'sigrid olsdotter')+'.</p><h3>to kvinner med namnet anne</h3><p>i skiftet på tangen i 1768 står '+link(769,'anne larsdotter')+' som enkje etter stener. sonen lars gifte seg med '+link(385,'ane knutsdotter')+'. ved dåpen til stener i 1786 står anne larsdotter som mor. fire veker seinare står kona til lars som ane knutsdotter i den andre spalta på same sida. '+taleLink(115)+'</p><h3>to vegar til beinset</h3><p>'+link(3326,'ingebrigt rasmussen beinset')+' er ane til både per raknes og elen tangen. gjennom per går lina via anne på orten. gjennom elen går ho via rasmus på beinset. trykk på namnet for å sjå båe.</p><h3>kvar opplysningane kjem frå</h3><p>palmar raknes skreiv slekta med røter frå øvre raknes i mars 2025. alle 38 sidene ligg under «heftet». der kyrkjebøker, folketeljingar og slektsheftet sprikjer, kan du lese merknadene under kvart namn. ei avskrift og eit bilete av den same innførsla er éi kjelde. fleire slektsvegar gjennom det same leddet er avhengige av det same kjeldegrunnlaget. kyrkjebøker, folketeljingar, aviser og kyrkjeblad er jamførte med bygde- og ættebøker. opplysningane frå dei eldste ættebøkene er ikkje alle kontrollerte mot originalprotokollar. nokre lenkjer krev tilgang hos nasjonalbiblioteket.</p><p>gardsnamn er brukte for å skilje personar med like namn. stavemåten kan variere i originalane. «kring» markerer usikre år. manglande år og foreldre står opne. samband frå bygdebøker og tolkingar av arvesaker kan bli retta når nye kjelder kjem til.</p><h3>familiearkivet</h3><p>familien har gjort arkivet tilgjengeleg for alle med lenkja. her ligg òg bilete og opplysningar om nolevande.</p></div>'
+ main.innerHTML='<div class="guide"><h1>om arkivet</h1><p><a href="#soge/117" data-tabto="soge/117">frå kjeldene · var siri dotter til ola med hatten?</a></p><p>palmar raknes og martha gjerald knyter saman greinene frå romsdal og vestland. treet viser dei familiebanda me har kjelder til. somme sysken og born manglar. namna på gardane skil folk med same namn.</p><p>trykk på eit namn for å sjå personkortet. vel «opne personsida» for å lese meir eller «vis i treet» for å byte utgangspunkt. dra langs årstala i tidslinja for å hoppe mellom hundreåra. forstørringsglaset i menyen søkjer i folk, soger, stader og bilete.</p><details class="install"><summary>på iphone</summary><p>opne sida i safari, vel del og «legg til på heimskjermen». etter fyrste besøk kan du bla i treet og lese forteljingane utan nett. bilete og nedlastingar kan krevje nett.</p></details><h3>hovland i hardanger</h3><p>ei av dei fire lengste linene går til '+link(1934628,'gunnar stork')+' på 1300-talet. fleire av ledda byggjer på ei attforteljing frå 1579 av eit eldre brev. dei bevarte kjøpsbreva viser kven som handla jord. dei stadfestar ikkje alle ledda. '+taleLink(9)+'</p><h3>til mellomalderen</h3><p>på valen-greina byggjer sambandet til '+link(114970,'fartegn matsson')+' på ei tolking av arvesaka i 1578. på sandven-greina er plasseringa av kjerstin uviss. sjå '+enterSpur+' for den moglege fortsetjinga.</p><h3>to syskenpar i hardanger</h3><p>i vigsla i 1832 står namna på dei to fedrane til '+link(118,'halldor')+' og '+link(119,'guri')+'. på espe finn me fedrane att som brør. to generasjonar lenger bak møtest linene på nytt. '+link(1889,'kari')+' på espe og '+link(1890,'åmund')+' på bu var sysken frå aga. difor er det fire vegar frå martha til '+link(3778,'lars torgilsson aga')+' og '+link(3779,'sigrid olsdotter')+'.</p><h3>to kvinner med namnet anne</h3><p>i skiftet på tangen i 1768 står '+link(769,'anne larsdotter')+' som enkje etter stener. sonen lars gifte seg med '+link(385,'ane knutsdotter')+'. ved dåpen til stener i 1786 står anne larsdotter som mor. fire veker seinare står kona til lars som ane knutsdotter i den andre spalta på same sida. '+taleLink(115)+'</p><h3>to vegar til beinset</h3><p>'+link(3326,'ingebrigt rasmussen beinset')+' er ane til både per raknes og elen tangen. gjennom per går lina via anne på orten. gjennom elen går ho via rasmus på beinset. trykk på namnet for å sjå båe.</p><h3>kvar opplysningane kjem frå</h3><p>palmar raknes skreiv slekta med røter frå øvre raknes i mars 2025. alle 38 sidene ligg under «heftet». der kyrkjebøker, folketeljingar og slektsheftet sprikjer, kan du lese merknadene under kvart namn. ei avskrift og eit bilete av den same innførsla er éi kjelde. fleire slektsvegar gjennom det same leddet er avhengige av det same kjeldegrunnlaget. kyrkjebøker, folketeljingar, aviser og kyrkjeblad er jamførte med bygde- og ættebøker. opplysningane frå dei eldste ættebøkene er ikkje alle kontrollerte mot originalprotokollar. nokre lenkjer krev tilgang hos nasjonalbiblioteket.</p><p>gardsnamn er brukte for å skilje personar med like namn. stavemåten kan variere i originalane. «kring» markerer usikre år. manglande år og foreldre står opne. samband frå bygdebøker og tolkingar av arvesaker kan bli retta når nye kjelder kjem til.</p><h3>familiearkivet</h3><p>familien har gjort arkivet tilgjengeleg for alle med lenkja. her ligg òg bilete og opplysningar om nolevande.</p></div>'
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button, [data-zoom],a[data-i],a[data-tabto],a[data-guest]');if(!b)return
@@ -2870,7 +3082,7 @@ function openImage(k){
  const related=page?albumKeys.filter(x=>album[x][0]===Number(pageNum)):[]
  const thumbs=related.map(x=>'<button class="pagePreview" data-img="'+x+'"><img src="'+F[x][2]+'" alt="'+F[x][0]+'"></button>').join('')
  dlg.innerHTML='<div class="row"><button data-move="-1">førre</button><small>'+line+'</small><button data-move="1">neste</button><button data-close>lukk</button></div><figure class="'+(page?'bookPage':'')+'">'+(page&&tagged?'<small class="readTip">trykk på eit understreka namn eller forstørr sida</small>':'')+pic+'<figcaption><h3>'+nameText(title,ids)+'</h3>'+credit+note+'<div class="jump">'+chips+'</div>'+(thumbs?'<div class="pagePhotos">'+thumbs+'</div>':'')+'</figcaption></figure>'
- if(!dlg.open)dlg.showModal()
+ if(!dlg.open){savePlace();under=location.hash;history.pushState({...history.state,picture:true},'');dlg.showModal()}
  dlg.scrollTo(0,0)
 }
 function zoomImage(img,e){
@@ -2936,7 +3148,7 @@ function routePanel(ch){
 }
 
 const dockTabs=['tre','soger','bilete']
-const roots={tre:'tre',soger:'tidslinje',bilete:'bilete'}
+const roots={sok:'sok',tre:'tre',soger:'tidslinje',bilete:'bilete'}
 const savedTabs=new Map()
 const currentTab=()=>document.querySelector('header [aria-current=page]')?.dataset.tab
 const rootPage=()=>tab==='tre'&&!id||tab==='soger'&&!readingNow||tab==='bilete'
@@ -2945,7 +3157,7 @@ const sizeToggle=document.createElement('div')
 sizeToggle.id='typePanel'
 sizeToggle.hidden=true
 document.body.appendChild(sizeToggle)
-document.querySelector('header nav').insertAdjacentHTML('beforeend',toolIcon('type'))
+document.querySelector('header nav').insertAdjacentHTML('beforeend',toolIcon('sok').replace('<button','<button data-tab="sok"')+toolIcon('type'))
 const typeButton=document.querySelector('header [data-tool=type]')
 function globalType(open){
  sizeToggle.hidden=!open
@@ -2956,12 +3168,16 @@ typeButton.onclick=()=>globalType(sizeToggle.hidden)
 document.addEventListener('click',e=>{
  if(!sizeToggle.hidden&&!typeButton.contains(e.target)&&!sizeToggle.contains(e.target))globalType(false)
 })
-window.addEventListener('keydown',e=>{if(e.key==='Escape')globalType(false)})
+window.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return
+ if(tab==='sok'&&sizeToggle.hidden&&!dlg.open&&!peek.open){e.preventDefault();returnFromDetail()}
+ globalType(false)
+})
 history.scrollRestoration='manual'
 function savePlace(){
  if(!main.firstElementChild)return
  const input=main.querySelector('input[type=search]')
- const state={...history.state,y:scrollY,field:input?.id,text:input?.value,group:main.querySelector('#groupChoices')?.value,filter,expanded:!!main.querySelector('#widen[aria-expanded=true]'),search:!!main.querySelector('#found:not([hidden])'),details:[...main.querySelectorAll('details')].map((d,i)=>d.open?i:-1).filter(i=>i>=0)}
+ const state={...history.state,y:scrollY,field:input?.id,text:input?.value,group:main.querySelector('#groupChoices')?.value,filter,expanded:!!main.querySelector('#widen[aria-expanded=true]'),search:tab==='sok',shown:[...shown],at:[...main.querySelectorAll('#hits button')].indexOf(document.activeElement),details:[...main.querySelectorAll('details')].map((d,i)=>d.open?i:-1).filter(i=>i>=0)}
  if(tab==='anetavla')Object.assign(state,{fromY:scrollY,fromX:main.querySelector('#paper').scrollLeft,fromWidth:innerWidth,wide:main.querySelector('#paper').classList.contains('large'),fromPerson:+main.querySelector('#pedigree').dataset.anchor||0})
  history.replaceState(state,'')
  if(rootPage())savedTabs.set(currentTab(),{...state,back:false})
@@ -2974,8 +3190,9 @@ function restorePlace(state){
   const input=document.getElementById(state.field)
   if(input){
    input.value=state.text||''
-   if(state.search)filter=state.filter||0
+   if(state.search){filter=state.filter||0;q=input.value;shown=new Set(state.shown)}
    input.dispatchEvent(new Event('input'))
+   if(state.at>=0)main.querySelectorAll('#hits button')[state.at]?.focus({preventScroll:true})
   }
  }
  const details=main.querySelectorAll('details')
@@ -2988,13 +3205,14 @@ function restorePlace(state){
  }
 }
 function returnFromDetail(){
+ if(tab==='sok')savePlace()
  if(history.state?.back||history.state?.tableBack)history.back()
  else navigate(tab==='person'&&id?'tre/'+id:tab==='soger'&&readingNow?'tidslinje':'tre')
 }
 function switchTab(k){
+ if(k==='sok'&&tab==='sok'){scrollTo(0,0);const f=main.querySelector('#find');f.focus();f.select();return}
  if(k===currentTab()&&rootPage()){
-  if(document.querySelector('#found:not([hidden])'))document.querySelector('#listAll').click()
-  else if(scrollY>0)scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
+  if(scrollY>0)scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
   else navigate(roots[k])
   return
  }
@@ -3059,7 +3277,7 @@ document.addEventListener('touchend',e=>{
  const step=dx<0?1:-1
  if(g.modal===peek)return
  if(g.modal===dlg){advancePhoto(step);return}
- if(tab==='person'){if(step<0)returnFromDetail();return}
+ if(tab==='person'||tab==='sok'){if(step<0)returnFromDetail();return}
  if(readingNow){turnArticle(step);return}
  if(step<0&&(tab==='anetavla'||tab==='tre'&&id||tab==='eldst'||tab==='spor')){returnFromDetail();return}
  const target=dockTabs[dockTabs.indexOf(currentTab())+step]
@@ -3157,17 +3375,6 @@ const lifeEntries=()=>Object.entries(events).flatMap(([k,items])=>items.flatMap(
  if(!year||!subjectLabel(k))return []
  return [{url:'person/'+k+'/'+j,year,title:subjectLabel(k),where:s,group:'liv',words:norm([subjectLabel(k),s,...refs.map(i=>R[i][0])].join(' '))}]
 }))
-const nameIndex=new Map()
-function searchWords(i){
- if(!nameIndex.has(i)){
-  const v=P[i]
-  const titles=(mentions[i]||[]).map(u=>{const [t,j]=u.split('/');return (t==='soge'?S[j]:notes[j])?.title})
-  const fields=v?[v.n,v.job,v.alias,v.b,v.d,v.t,...(aliasMap[i]||[]),...references(i).map(k=>transcripts[k]?.[0]?.[1]),({7:'marta gjerald',15:'gjerald',13304:'store rasmus store-rasmus'})[i]]:guests[i].slice(0,2)
-  nameIndex.set(i,norm([...fields,...titles,...(events[i]||[]).map(t=>t[1])].filter(Boolean).join(' ')))
- }
- return nameIndex.get(i)
-}
-
 const pageImages=new Map()
 for(const k of Object.keys(F))if(!ispage(k)&&!isPhoto(k)&&R[k]?.[1]&&!pageImages.has(R[k][1]))pageImages.set(R[k][1],k)
 function openSource(k){
