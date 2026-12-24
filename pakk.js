@@ -31,7 +31,7 @@ let breidd=390
 const verd={
  document:Object.assign(dokument,{documentElement:new El,body:new El,fonts:{ready:{then(){}}},createElement:()=>new El,getElementById:()=>null}),
  location:{hash:''},history:{state:null},navigator:{},localStorage:{getItem:()=>null},
- get innerWidth(){return breidd},matchMedia:s=>({get matches(){return breidd>=(s.match(/min-width:(\d+)px/)?.[1]||1/0)},addEventListener(){}}),
+ get innerWidth(){return breidd},matchMedia:s=>({get matches(){const [,m,n]=s.match(/(min|max)-width: *(\d+)px/)||[];return m==='min'?breidd>=n:m==='max'&&breidd<=n},addEventListener(){}}),
  scrollY:0,scrollTo(){},addEventListener(){},requestAnimationFrame(){},setTimeout(){},clearTimeout(){},Event:class{}
 }
 verd.window=verd
@@ -59,10 +59,11 @@ function teikn(rute,w){
  if(s.length<200)throw Error('tom side: '+rute)
  return s
 }
-// [tittel,[0,html]], og eitt par til for kvar breidd der koden på sida skriv noko anna
+// [tittel,[0,html]], og eitt par til for kvar breidd der koden på sida skriv noko anna. breiddene står i koden, som innerWidth>=1150 eller (min-width:1150px)
+const breidder=[0,...new Set([...app.matchAll(/(?:innerWidth *([<>]=?)|(min|max)-width:) *(\d{3,4})/g)].map(([,t,m,n])=>+n+(t==='>'||t==='<='||m==='max')))].sort((a,b)=>a-b)
 function side(rute){
  const ark=[]
- for(const w of [0,751,930,1150]){const s=teikn(rute,w||390);if(s!==ark.at(-1)?.[1])ark.push([w,s])}
+ for(const w of breidder){const s=teikn(rute,w||390);if(s!==ark.at(-1)?.[1])ark.push([w,s])}
  return [dokument.title,...ark]
 }
 const ruter=kall(`['palmar','soger','tidslinje','kart',...Object.keys(chapters),...notes.map((n,i)=>n.ch+'/'+i),...S.map((_,i)=>'soge/'+i),...[...all,...Object.keys(guests)].map(i=>'person/'+i),
@@ -82,20 +83,22 @@ function lastar(filer,framside,breitt,funn){
   tab=/^(soge|viking|aga|stork|tidslinje|bokmerke|topp5)$/.test(k)?'soger':k==='namn'?'sok':k
   setNav()
   rot.classList.toggle('ventar',!side)
-  teikna=side&&r;breidd=innerWidth
+  teikna=side&&r
   if(!side)return
   document.title=side[0]
-  main.innerHTML=side.slice(1).filter(([w])=>w<=breidd).pop()[1]
+  main.innerHTML=side.slice(1).filter(([w])=>matchMedia('(min-width:'+w+'px)').matches).pop()[1]
   if(r==='tre')treet()
   const {y,details=[]}=history.state||{},lister=main.querySelectorAll('details'),til=k==='person'&&bolk&&!y&&document.getElementById('passage'+bolk)
   for(const i of details)if(lister[i])lister[i].open=true
   if(til){til.classList.add('target');til.scrollIntoView({block:'start',behavior:'instant'})}
   else scrollTo(0,y||0)
   synleg()
+  // ikkje innerWidth: han minkar i safari når ein zoomar med to fingrar
+  breidd=rot.clientWidth
  }
  // bileta i synsfeltet blir henta med ein gong. dei andre står på plassen sin, men er skuva ut av synet (.hentar) og ventar til arkivet er her
  function synleg(){
-  for(const i of main.querySelectorAll('[loading=lazy]')){const b=i.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight)i.loading='eager'}
+  for(const i of main.querySelectorAll('[loading=lazy]')){const b=i.getBoundingClientRect();if(b.bottom>0&&b.top<Math.max(innerHeight,rot.clientHeight))i.loading='eager'}
  }
  function treet(){
   const stage=main.querySelector('#stage'),w=main.querySelector('#canopy').clientWidth
@@ -111,6 +114,7 @@ function lastar(filer,framside,breitt,funn){
  const hugs=()=>{if(teikna===her())history.replaceState({...history.state,y:scrollY,details:[...main.querySelectorAll('details')].map((d,i)=>d.open?i:-1).filter(i=>i>=0)},'')}
  onpopstate=vis
  onscroll=synleg
+ main.addEventListener('toggle',synleg,true)
  // fram til koden er her, går namn og lenkjer rett til sida. andre knappar ventar, og det siste trykket får svar
  document.onclick=e=>{
   const b=e.target.closest('button,a[data-img],a[href^="#"]')
@@ -134,16 +138,17 @@ function lastar(filer,framside,breitt,funn){
    document.onclick=onscroll=null
    const {text,group='alle'}=history.state||{}
    // er sida ikkje heilt slik koden ville ha teikna henne no, teiknar han henne sjølv
-   window.teikna=teikna===her()&&breidd===innerWidth&&!text&&group==='alle'
+   window.teikna=teikna===her()&&breidd===rot.clientWidth&&!text&&group==='alle'
    hugs()
    rot.className=''
    document.head.append(Object.assign(document.createElement('script'),{textContent:kode}))
    const b=trykt
    merk()
    b?.click()
+   if(her()==='sok'&&history.state?.back)main.querySelector('#find')?.focus()
   }catch(feil){
    // ei fil er borte når ei ny utgåve nett er lagd ut
-   if(feil===404&&!(Date.now()-history.state?.ny<6e4)){history.replaceState({...history.state,ny:Date.now()},'');location.reload();return}
+   if(feil===404&&!(Date.now()-history.state?.ny<6e4)){hugs();history.replaceState({...history.state,ny:Date.now()},'');location.reload();return}
    if(forsok++<3){setTimeout(hent,800*2**forsok);return}
    document.body.insertAdjacentHTML('beforeend','<div id="brot" role="alert">fekk ikkje henta heile arkivet <button>prøv att</button></div>')
    document.querySelector('#brot button').onclick=window.ononline=hent
