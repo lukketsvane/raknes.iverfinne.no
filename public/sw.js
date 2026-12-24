@@ -1,6 +1,6 @@
 const prefix = 'raknes-slekt-'
 const current = prefix + 'v1'
-const core = ['/', '/lora.ttf', '/bilete/martapal.jpg', '/bilete/album17.jpg', '/bilete/album19.jpg', '/bilete/album22.jpg']
+const core = ['/', '/lora.ttf', '/bilete/andlet-6.webp', '/bilete/andlet-7.webp', '/bilete/andlet-3.webp', '/bilete/andlet-90002.webp', '/bilete/andlet-90003.webp']
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -29,6 +29,9 @@ async function store(path, response, image) {
 }
 
 async function load(event, path, image) {
+  // pakk.js gjev filene i /a/ namn etter innhaldet, så den lagra er alltid rett
+  const fixed = path.startsWith('/a/') && await caches.match(path, {cacheName: current})
+  if (fixed) return fixed
   const response = await fetch(event.request, {cache: 'no-cache'}).catch(() => null)
   if (!response || response.status >= 500) {
     return await caches.match(path, {cacheName: current}) || response || Response.error()
