@@ -17,6 +17,14 @@ python3 -m http.server --directory public 8000
 
 vercel set saman dei to delane av forteljingsboka ved bygging. bileta og dei andre filene i nettutgåva ligg direkte i `public/`.
 
+til slutt deler `pakk.js` opp `public/index.html`, så ei side kan lesast før heile arkivet er henta. rediger berre `public/index.html`. stoggar skriptet, blir fila publisert som ho er. slik ser du den delte utgåva lokalt.
+
+```sh
+cp -r public ut
+node pakk.js ut
+python3 -m http.server --directory ut 8000
+```
+
 ## den tidlegare utgåva for lokal bruk
 
 `bygg.py` og `src/` er bevarte for bruk med den tidlegare innhaldspakka.

@@ -1,6 +1,15 @@
 {
   "framework": null,
-  "buildCommand": "cat bok/raknes-forteljingar-v4.pdf.1 bok/raknes-forteljingar-v4.pdf.2 > public/filer/raknes-forteljingar-v4.pdf",
+  "buildCommand": "cat bok/raknes-forteljingar-v4.pdf.1 bok/raknes-forteljingar-v4.pdf.2 > public/filer/raknes-forteljingar-v4.pdf && (node pakk.js public || echo 'pakk.js feila')",
   "outputDirectory": "public",
-  "installCommand": ""
+  "installCommand": "",
+  "headers": [
+    {
+      "source": "/a/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    }
+  ]
 }
