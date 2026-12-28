@@ -2565,7 +2565,7 @@ main :is(button,a):is(.on,[aria-current]:not([aria-current=false]),[aria-pressed
 /* Luter, verjer og bygselbrev */
 .prSide .plVal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 1.35em;margin:1.6em 0 1.85em;border-block:1px solid var(--rule)}
 .prSide .plVal:has(a:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
-.prSide .plVal:has(a:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}
+.prSide .plVal:where(:has(a:nth-child(6))){grid-template-columns:repeat(6,minmax(0,1fr))}
 .plVal a{border-bottom:2px solid transparent;display:block;padding:.8em 0 .86em;line-height:1.22}
 .plVal a[aria-current]{color:var(--ink);border-color:currentColor;text-decoration:none}
 .plVal b{display:block;font:calc(24px*var(--heading-scale))/1.15 var(--ser);letter-spacing:-.025em}
@@ -6148,7 +6148,7 @@ function plOle(f){
  const [yr,n,key,ht,ord,funn,k2,m,ord2,extra]=plOlar[id]
  const next=ks[(idx+1)%ks.length]
  const meny=plVel('år',Object.entries(plOlar).map(([k,[y,t]])=>[k,y,t,'palmar/toole/'+k]),id)
- return '<section class="prSide plSide plO">'+palTopp('toole','kven var far til iver?','I bygdeboka står det at Ole Kristoffersen fekk bygsle på Horrem 25. oktober 1697. Eg slo opp i tingboka for å finne namnet til far hans.')+meny+
+ return '<section class="prSide plSide plO">'+palTopp('toole','kven var far til iver?','I bygdeboka står det at Ole Kristoffersen fekk bygsel på Horrem 25. oktober 1697. Eg slo opp i tingboka for å finne namnet til far hans.')+meny+
  '<div class="plOppe plKort"><article aria-live="polite"><small>horrem · '+yr+'</small><h2>'+n+'</h2><p>'+ord+'</p><div class="plSvar"><small>slik les eg det</small><p>'+funn+'</p></div>'+
  plBruk('palmar/toole/'+next,(idx===ks.length-1?'attende til ':'vidare til ')+plOlar[next][0]+' →',false,'','plNeste')+'</article><div>'+plBok(ht,key,palTekst(key,'utdrag'))+plBok(m,k2,ord2)+'</div></div>'+
  plFot('Eg har teke 1697 bort frå Ole Kristoffersen. Me kan fylgje slekta gjennom Kari på Horrem til Iver med hjelp av fleire kjelder. Før Iver må me stogge.',[['palmar/lensmann/1608','frå palmar til iver'],['palmar/lensmann/3216','her står det ope'],['soge/387','les soga om dei to'],['palmar/likelut/ole','sjå kva ole arva'],['palmar/par/pantebok','kårbrevet i 1803']])+
