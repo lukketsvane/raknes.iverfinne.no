@@ -4,7 +4,11 @@ slektstre med namneregister, forteljingar og kjelder.
 
 ## nettutgåva
 
-[opne slektsarkivet](https://raknes.iverfinne.no)
+[opne slektsarkivet](https://raknes.iverfinne.no) · [Palmar si slekt](https://raknes.iverfinne.no/#palmar) · [leit i anelista](https://raknes.iverfinne.no/#palmar/anar)
+
+Frå Palmar kan du fylgje foreldra Per og Elen bakover. Vel eit ledd i slektsvegen for å lese det aktuelle avsnittet i kyrkjeboka, skiftet eller tingboka. Trykk på utsnittet for å sjå heile sida. Under «les kjeldene» finn du peikaren til arkivet og eventuelle avvik i namn eller årstal.
+
+Kvar vurdering gjeld éin overgang mellom barn og forelder. Ei sikker opplysning om ein gard på 1500-talet stadfestar ikkje alle dei seinare ledda. Under «kor langt kjem me?» finn du lenkjer til dei ledda som førebels byggjer på fleire indisium, ei ætteliste eller ein open hypotese.
 
 vercel publiserer automatisk på `raknes.iverfinne.no` når endringar blir sende til `main`.
 

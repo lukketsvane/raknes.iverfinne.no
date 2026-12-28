@@ -66,7 +66,10 @@ function side(rute){
  for(const w of breidder){const s=teikn(rute,w||390);if(s!==ark.at(-1)?.[1])ark.push([w,s])}
  return [dokument.title,...ark]
 }
-const ruter=kall(`['palmar','soger','tidslinje','kart',...Object.keys(chapters),...notes.map((n,i)=>n.ch+'/'+i),...S.map((_,i)=>'soge/'+i),...[...all,...Object.keys(guests)].map(i=>'person/'+i),
+const ruter=kall(`['palmar','palmar/stader','palmar/soger','palmar/anar',
+ ...Object.keys(palGreiner).map(k=>'palmar/anar/'+k),
+ ...palRuter.flatMap(k=>['palmar/'+k,...pal.vegar[k].seq.slice(1).map(i=>'palmar/'+k+'/'+i)]),
+ 'soger','tidslinje','kart',...Object.keys(chapters),...notes.map((n,i)=>n.ch+'/'+i),...S.map((_,i)=>'soge/'+i),...[...all,...Object.keys(guests)].map(i=>'person/'+i),
  ...Object.entries(stadgrunn.series).flatMap(([k,m])=>['',...m.keys.map(s=>'/'+s)].map(s=>'kart/'+k+s))]`)
 const sider=ruter.map(r=>[r,JSON.stringify(side(r))]),framside=['slektstre · raknes',[0,teikn('tre',390)]]
 teikn('tre',1150)
