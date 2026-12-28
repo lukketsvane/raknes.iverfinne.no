@@ -2286,8 +2286,9 @@ main :is(button,a):is(.on,[aria-current]:not([aria-current=false]),[aria-pressed
 .prSide .prOrtaVal a[aria-current]{text-decoration:none}
 
 /* Orten og Brunvoll. Bileta ligg uendra under markeringane. */
-.prSide .prForst.prAndre{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-top:0;margin:0 0 .4em}
+.prSide .prForst.prAndre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%;border-top:0;margin:0 0 .4em}
 .prSide .prAndre a+a{border-top:none}
+.prSide .prAndre a:nth-child(n+3){border-top:1px solid var(--rule)}
 .prSide .prAndre a{font-size:calc(20px*var(--heading-scale))}
 .prSide nav.prOrtenRad{grid-template-columns:repeat(6,minmax(0,1fr));margin:1.2em 0 1.65em}
 .prSide .prOrtenRad a{padding:.46em 0 .59em}
