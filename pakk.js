@@ -66,7 +66,7 @@ function side(rute){
  for(const w of breidder){const s=teikn(rute,w||390);if(s!==ark.at(-1)?.[1])ark.push([w,s])}
  return [dokument.title,...ark]
 }
-const ruter=kall(`['palmar',...Object.entries(palLesHegg).flatMap(([id,d])=>['palmar/'+id,...Object.keys(d.rows).map(k=>'palmar/'+id+'/'+k)]),'palmar/ane','palmar/hans',...Object.keys(palAneFunn).map(k=>'palmar/ane/'+k),...Object.keys(palHansFunn).map(k=>'palmar/hans/'+k),'palmar/peder','palmar/loyve','palmar/ingeleiv',...Object.keys(palPederFunn).map(k=>'palmar/peder/'+k),...Object.keys(palMorFunn).map(k=>'palmar/ingeleiv/'+k),'palmar/systrer','palmar/paul','palmar/tinn','palmar/jens','palmar/stader','palmar/ledd','palmar/soger','palmar/anar','palmar/brev','palmar/brev/finn',
+const ruter=kall(`['palmar','palmar/orta',...Object.keys(palOrtaKap).map(k=>'palmar/orta/'+k),...Object.entries(palLesHegg).flatMap(([id,d])=>['palmar/'+id,...Object.keys(d.rows).map(k=>'palmar/'+id+'/'+k)]),'palmar/ane','palmar/hans',...Object.keys(palAneFunn).map(k=>'palmar/ane/'+k),...Object.keys(palHansFunn).map(k=>'palmar/hans/'+k),'palmar/peder','palmar/loyve','palmar/ingeleiv',...Object.keys(palPederFunn).map(k=>'palmar/peder/'+k),...Object.keys(palMorFunn).map(k=>'palmar/ingeleiv/'+k),'palmar/systrer','palmar/paul','palmar/tinn','palmar/jens','palmar/stader','palmar/ledd','palmar/soger','palmar/anar','palmar/brev','palmar/brev/finn',
  ...Object.keys(pal.brev).map(k=>'palmar/brev/'+k),
  ...Object.keys(palGreiner).map(k=>'palmar/anar/'+k),
  ...palRuter.flatMap(k=>['palmar/'+k,...pal.vegar[k].seq.slice(1).map(i=>'palmar/'+k+'/'+i)]),
