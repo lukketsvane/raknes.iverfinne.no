@@ -66,7 +66,8 @@ function side(rute){
  for(const w of breidder){const s=teikn(rute,w||390);if(s!==ark.at(-1)?.[1])ark.push([w,s])}
  return [dokument.title,...ark]
 }
-const ruter=kall(`['palmar','palmar/stader','palmar/soger','palmar/anar',
+const ruter=kall(`['palmar','palmar/stader','palmar/soger','palmar/anar','palmar/brev',
+ ...Object.keys(pal.brev).map(k=>'palmar/brev/'+k),
  ...Object.keys(palGreiner).map(k=>'palmar/anar/'+k),
  ...palRuter.flatMap(k=>['palmar/'+k,...pal.vegar[k].seq.slice(1).map(i=>'palmar/'+k+'/'+i)]),
  'soger','tidslinje','kart',...Object.keys(chapters),...notes.map((n,i)=>n.ch+'/'+i),...S.map((_,i)=>'soge/'+i),...[...all,...Object.keys(guests)].map(i=>'person/'+i),
